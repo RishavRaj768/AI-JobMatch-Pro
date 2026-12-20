@@ -75,4 +75,4 @@ The goal of AI JobMatch Pro is to make the job search and career improvement pro
 
  If you find this project useful, consider giving it a star!
 
-Built with ❤️ using Python & Flask.
+Built with  using Python & Flask.
