@@ -1,0 +1,19 @@
+# Personal uploaded documents
+uploads/
+*.pdf
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# Database
+instance/
+*.db
+
+# Editor
+.vscode/

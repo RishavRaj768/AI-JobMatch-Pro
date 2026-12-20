@@ -1,0 +1,4820 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis | AI JobMatch Pro</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+   
+
+/* =====================================================
+   AI JOBMATCH PRO - ANALYSIS PAGE
+   WHITE + ROYAL PURPLE THEME
+   COMPLETE RESPONSIVE STYLESHEET
+===================================================== */
+
+
+/* =====================================================
+   1. ROOT VARIABLES
+===================================================== */
+
+:root {
+    --primary: #5426A8;
+    --primary-dark: #3B167E;
+    --primary-light: #7546CE;
+
+    --purple-soft: #F5F1FC;
+    --purple-bg: #FAF8FE;
+
+    --heading: #211936;
+    --text: #64748B;
+    --muted: #8993A5;
+
+    --white: #FFFFFF;
+    --border: #E9DFFF;
+
+    --shadow: 0 8px 28px rgba(60, 25, 120, 0.07);
+
+    --radius: 18px;
+    --transition: all 0.3s ease;
+}
+
+
+/* =====================================================
+   2. GLOBAL RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    padding: 35px 18px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: #F7F5FC;
+
+    line-height: 1.6;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =====================================================
+   3. MAIN CONTAINER
+===================================================== */
+
+main,
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.card {
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 25px;
+    padding: 30px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.card h2 {
+    color: var(--heading);
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.card h2 i {
+    margin-right: 8px;
+    color: var(--primary);
+}
+
+.card h3 {
+    color: var(--heading);
+}
+
+.card p {
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   4. HEADER
+===================================================== */
+
+.header {
+    width: 100%;
+    padding: 28px 35px 38px;
+
+    background: linear-gradient(135deg, #FFFFFF, #F3ECFF);
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.back-home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 10px 17px;
+
+    color: var(--primary);
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.back-home-btn:hover {
+    color: var(--white);
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.report-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    color: var(--primary);
+    background: #F0E9FA;
+
+    border: 1px solid #E1D2FA;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.header-content {
+    max-width: 700px;
+    margin: 35px auto 0;
+    text-align: center;
+}
+
+.header-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 18px;
+
+    color: var(--white);
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+
+    border-radius: 18px;
+
+    font-size: 27px;
+
+    box-shadow: 0 8px 20px rgba(84, 38, 168, 0.2);
+}
+
+.header h1 {
+    color: var(--heading);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.header h1 span {
+    color: var(--primary);
+}
+
+.header-content p {
+    max-width: 650px;
+    margin: 13px auto 0;
+
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   5. COMMON SECTION LABELS
+===================================================== */
+
+.score-tag,
+.skills-tag,
+.breakdown-tag,
+.jobs-tag,
+.skill-gap-tag,
+.roadmap-label {
+    display: inline-block;
+    margin-bottom: 9px;
+
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+
+/* =====================================================
+   6. RESUME SCORE
+===================================================== */
+
+.resume-score-card {
+    padding: 32px;
+}
+
+.score-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-bottom: 23px;
+    border-bottom: 1px solid var(--border);
+}
+
+.score-header p {
+    margin-top: 7px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.score-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: center;
+    gap: 45px;
+
+    padding: 35px 20px 10px;
+}
+
+.score-circle {
+    width: 220px;
+    height: 220px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    margin: auto;
+
+    background: conic-gradient(
+        var(--primary) var(--score),
+        #EAE3F5 var(--score)
+    );
+
+    border-radius: 50%;
+}
+
+.score-circle::before {
+    content: "";
+
+    position: absolute;
+
+    width: 178px;
+    height: 178px;
+
+    background: var(--white);
+    border-radius: 50%;
+}
+
+.score-value {
+    position: relative;
+    z-index: 1;
+
+    color: var(--primary);
+    font-size: 39px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.score-value span {
+    display: block;
+    margin-top: 2px;
+
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.score-overline {
+    display: inline-block;
+    margin-bottom: 6px;
+
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.score-details h3 {
+    margin-bottom: 10px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.score-details > p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.score-details > p strong {
+    color: var(--primary);
+}
+
+.progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin: 22px 0 10px;
+
+    color: var(--heading);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.progress-heading strong {
+    color: var(--primary);
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+
+    overflow: hidden;
+
+    background: #EEE8F8;
+    border-radius: 20px;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    border-radius: inherit;
+    transition: width 0.5s ease;
+}
+
+.score-highlights {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 22px;
+}
+
+.score-highlights span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 12px;
+
+    color: var(--primary);
+    background: var(--purple-soft);
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   7. SKILLS FOUND
+===================================================== */
+
+.skills-found-card {
+    padding: 30px;
+}
+
+.skills-header {
+    position: relative;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.skills-header > p,
+.breakdown-header > p,
+.jobs-section-header > p,
+.skill-gap-section-header > p {
+    margin-top: 7px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.skills-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 16px;
+    padding: 9px 14px;
+
+    color: var(--primary);
+    background: var(--purple-soft);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.skills {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding-top: 24px;
+}
+
+.skill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    color: var(--primary-dark);
+    background: #F5F0FC;
+
+    border: 1px solid #E5D8F8;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.skill i {
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.skill:hover {
+    color: var(--white);
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.skill:hover i {
+    color: var(--white);
+}
+
+.empty-skills,
+.empty-jobs,
+.empty-skill-gap {
+    width: 100%;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: var(--purple-bg);
+    border: 1px dashed #D9C9F0;
+    border-radius: 12px;
+}
+
+.empty-skills > i,
+.empty-jobs > i,
+.empty-skill-gap > i {
+    margin-bottom: 12px;
+    color: var(--primary);
+    font-size: 32px;
+}
+
+.empty-skills h3,
+.empty-jobs h3,
+.empty-skill-gap h3 {
+    margin-bottom: 7px;
+    color: var(--heading);
+    font-size: 17px;
+}
+
+.empty-skills p,
+.empty-jobs p,
+.empty-skill-gap p {
+    max-width: 500px;
+    margin: auto;
+    color: var(--text);
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   8. SKILL MATCH BREAKDOWN
+===================================================== */
+
+.breakdown-header {
+    padding-bottom: 23px;
+    border-bottom: 1px solid var(--border);
+}
+
+.breakdown-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 15px;
+    padding: 9px 13px;
+
+    color: var(--primary);
+    background: var(--purple-soft);
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.breakdown-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 30px;
+
+    padding-top: 25px;
+}
+
+.breakdown-item {
+    min-width: 0;
+}
+
+.breakdown-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 11px;
+}
+
+.skill-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--heading);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.skill-name i {
+    color: var(--primary);
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    white-space: nowrap;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status.matched {
+    color: var(--primary);
+}
+
+.status.not-matched {
+    color: #9A91A8;
+}
+
+.breakdown-track {
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+
+    background: #EEE8F8;
+    border-radius: 20px;
+}
+
+.breakdown-fill {
+    width: 0;
+    height: 100%;
+
+    background: #C8B7E6;
+    border-radius: 20px;
+
+    transition: width 0.4s ease;
+}
+
+.breakdown-fill.is-matched {
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary-light)
+    );
+}
+
+
+/* =====================================================
+   9. RECOMMENDED JOBS
+===================================================== */
+
+.jobs-section-header {
+    padding-bottom: 23px;
+    border-bottom: 1px solid var(--border);
+}
+
+.job-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+
+    padding-top: 25px;
+}
+
+.job-item {
+    min-width: 0;
+    padding: 23px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    transition: var(--transition);
+}
+
+.job-item:hover {
+    border-color: #BCA4E5;
+    box-shadow: 0 10px 25px rgba(84, 38, 168, 0.09);
+    transform: translateY(-4px);
+}
+
+.job-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.job-icon {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--white);
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    border-radius: 11px;
+    font-size: 18px;
+}
+
+.job-label {
+    padding: 7px 10px;
+
+    color: var(--primary);
+    background: var(--purple-soft);
+
+    border-radius: 7px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.job-item h3 {
+    margin-top: 17px;
+    color: var(--heading);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.job-subtitle {
+    margin-top: 4px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.job-match-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding: 13px;
+
+    background: var(--purple-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.match-icon {
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--primary);
+    background: #EDE4FA;
+
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.job-match-box strong {
+    display: block;
+    color: var(--primary);
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.job-match-box span {
+    color: var(--text);
+    font-size: 11px;
+}
+
+.job-skills-heading,
+.missing-skills-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 20px;
+    margin-bottom: 12px;
+
+    color: var(--heading);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.job-skills-heading i,
+.missing-skills-heading i {
+    color: var(--primary);
+}
+
+.job-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.job-skill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 10px;
+
+    color: var(--primary-dark);
+    background: #F3EDFC;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.job-skill i {
+    color: var(--primary);
+}
+
+.job-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 22px;
+    padding-top: 14px;
+
+    color: var(--primary);
+    border-top: 1px solid var(--border);
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.job-card-footer span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.job-card-footer > i {
+    transition: transform 0.3s ease;
+}
+
+.job-item:hover .job-card-footer > i {
+    transform: translateX(5px);
+}
+
+
+/* =====================================================
+   10. JOB-WISE SKILL GAP
+===================================================== */
+
+.skill-gap-section-header {
+    padding-bottom: 23px;
+    border-bottom: 1px solid var(--border);
+}
+
+.skill-gap-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+
+    padding-top: 25px;
+}
+
+.skill-gap-card {
+    min-width: 0;
+    padding: 23px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    transition: var(--transition);
+}
+
+.skill-gap-card:hover {
+    border-color: #BCA4E5;
+    box-shadow: 0 10px 25px rgba(84, 38, 168, 0.08);
+    transform: translateY(-3px);
+}
+
+.skill-gap-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.skill-gap-icon {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--white);
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    border-radius: 11px;
+    font-size: 18px;
+}
+
+.skill-gap-label {
+    padding: 7px 10px;
+
+    color: var(--primary);
+    background: var(--purple-soft);
+
+    border-radius: 7px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.skill-gap-card h3 {
+    margin-top: 17px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.skill-gap-subtitle {
+    margin-top: 4px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.skill-gap-count-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding: 13px;
+
+    background: var(--purple-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.skill-gap-count-icon {
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--primary);
+    background: #EDE4FA;
+
+    border-radius: 9px;
+}
+
+.skill-gap-count-box strong {
+    display: block;
+    color: var(--primary);
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.skill-gap-count-box span {
+    color: var(--text);
+    font-size: 11px;
+}
+
+.skill-gap-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.missing-skill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px 11px;
+
+    color: var(--primary-dark);
+    background: #F3EDFC;
+
+    border: 1px solid #E5D8F8;
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.missing-skill-tag i {
+    color: var(--primary);
+}
+
+.no-gap-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px;
+
+    color: var(--primary);
+    background: var(--purple-soft);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.no-gap-message > i {
+    margin-top: 3px;
+    font-size: 19px;
+}
+
+.no-gap-message strong {
+    color: var(--primary-dark);
+    font-size: 13px;
+}
+
+.no-gap-message p {
+    margin-top: 3px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.skill-gap-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 22px;
+    padding-top: 14px;
+
+    color: var(--primary);
+    border-top: 1px solid var(--border);
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.skill-gap-footer span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+
+/* =====================================================
+   11. PERSONALIZED LEARNING ROADMAP
+===================================================== */
+
+.roadmap-section {
+    padding: 32px;
+    min-width: 0;
+}
+
+.roadmap-title-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.roadmap-title-area h2 {
+    font-size: 24px;
+}
+
+.roadmap-title-area p {
+    margin-top: 7px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.roadmap-main-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--white);
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    border-radius: 16px;
+    font-size: 24px;
+}
+
+
+/* =====================================================
+   12. OVERALL LEARNING PROGRESS
+===================================================== */
+
+.overall-progress {
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 25px;
+    padding: 24px;
+
+    background: var(--purple-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.overall-progress .progress-heading {
+    margin: 0 0 17px;
+}
+
+.progress-small-title {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.overall-progress .progress-heading h3 {
+    margin-top: 4px;
+    font-size: 17px;
+}
+
+#overall-percentage {
+    color: var(--primary);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.overall-progress-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 12px;
+
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.overall-progress-footer span:last-child {
+    color: var(--primary);
+}
+
+
+/* =====================================================
+   13. DAILY LEARNING GOALS
+===================================================== */
+
+.daily-learning-section {
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 32px;
+}
+
+.daily-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.daily-section-heading h3 {
+    color: var(--heading);
+    font-size: 20px;
+}
+
+.daily-section-heading h3 i {
+    margin-right: 7px;
+    color: var(--primary);
+}
+
+.daily-section-heading p {
+    margin-top: 5px;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.streak-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--primary);
+    background: var(--purple-soft);
+
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+
+/* =====================================================
+   14. DAILY TASKS + LEARNING STREAK
+===================================================== */
+
+.daily-learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.daily-task-card,
+.streak-card {
+    width: 100%;
+    min-width: 0;
+
+    padding: 22px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.daily-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+.daily-card-heading h4 {
+    color: var(--heading);
+    font-size: 15px;
+}
+
+.daily-card-heading h4 i {
+    margin-right: 5px;
+    color: var(--primary);
+}
+
+#daily-task-count,
+#streak-count {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.daily-loading {
+    padding: 18px 10px;
+
+    color: var(--text);
+    background: var(--purple-bg);
+
+    border-radius: 8px;
+    text-align: center;
+    font-size: 12px;
+}
+
+#daily-task-list {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.daily-progress-track {
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+
+    margin-top: 18px;
+
+    background: #EEE8F8;
+    border-radius: 20px;
+}
+
+#daily-progress-bar {
+    width: 0;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#daily-progress-text {
+    margin-top: 8px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.streak-description {
+    margin-bottom: 18px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.streak-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 15px;
+}
+
+.streak-day {
+    min-width: 0;
+    min-height: 82px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 8px 3px;
+
+    color: var(--text);
+    background: #F8F6FC;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.streak-day:hover {
+    background: var(--purple-soft);
+    border-color: var(--primary-light);
+}
+
+.streak-day:focus-visible {
+    outline: 3px solid rgba(84, 38, 168, 0.25);
+    outline-offset: 2px;
+}
+
+.streak-day-name {
+    color: var(--text);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.streak-day-number {
+    color: var(--heading);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.streak-day.completed,
+.streak-day.active,
+.streak-day.today {
+    color: var(--white);
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.streak-day.completed .streak-day-name,
+.streak-day.completed .streak-day-number,
+.streak-day.active .streak-day-name,
+.streak-day.active .streak-day-number,
+.streak-day.today .streak-day-name,
+.streak-day.today .streak-day-number {
+    color: var(--white);
+}
+
+.streak-day.completed {
+    background: var(--primary-light);
+}
+
+.streak-footer {
+    margin-top: 16px;
+    padding-top: 13px;
+
+    color: var(--primary);
+    border-top: 1px solid var(--border);
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.streak-footer i {
+    margin-right: 5px;
+}
+
+
+/* =====================================================
+   15. EXTRA LEARNING FEATURES
+===================================================== */
+
+.learning-extra-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 22px;
+}
+
+.learning-extra-card {
+    width: 100%;
+    min-width: 0;
+
+    padding: 22px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    transition: var(--transition);
+}
+
+.learning-extra-card:hover {
+    border-color: #C6B2E9;
+    box-shadow: 0 7px 20px rgba(84, 38, 168, 0.06);
+}
+
+.learning-extra-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--heading);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.learning-extra-card h3 i {
+    flex-shrink: 0;
+    color: var(--primary);
+}
+
+.learning-extra-card > p {
+    margin-top: 8px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+
+/* Study Timer */
+
+.study-timer {
+    margin: 20px 0;
+
+    color: var(--primary);
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.learning-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.learning-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 10px 15px;
+
+    color: var(--white);
+    background: var(--primary);
+
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.learning-btn:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.learning-btn.secondary {
+    color: var(--primary);
+    background: var(--purple-soft);
+    border-color: var(--border);
+}
+
+.learning-btn.secondary:hover {
+    color: var(--white);
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.study-total {
+    text-align: center;
+    font-weight: 700;
+}
+
+
+/* Daily Learning Target */
+
+.target-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 20px;
+    padding: 12px 14px;
+
+    color: var(--heading);
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    outline: none;
+    font-size: 13px;
+
+    transition: var(--transition);
+}
+
+.target-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(84, 38, 168, 0.1);
+}
+
+.learning-progress-track {
+    width: 100%;
+    height: 9px;
+
+    overflow: hidden;
+    margin-top: 20px;
+
+    background: #EEE8F8;
+    border-radius: 20px;
+}
+
+.learning-progress-fill {
+    width: 0;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#target-progress-text {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* Achievement Badges */
+
+.badge-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.achievement-badge {
+    min-width: 0;
+    min-height: 120px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 13px 8px;
+
+    text-align: center;
+
+    background: var(--purple-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    opacity: 0.55;
+    transition: var(--transition);
+}
+
+.achievement-badge.unlocked,
+.achievement-badge.active {
+    opacity: 1;
+    background: #F0E9FA;
+    border-color: #CDB9ED;
+}
+
+.achievement-badge > i {
+    margin-bottom: 7px;
+    color: var(--primary);
+    font-size: 22px;
+}
+
+.achievement-badge strong {
+    color: var(--heading);
+    font-size: 12px;
+}
+
+.achievement-badge small {
+    margin-top: 4px;
+    color: var(--text);
+    font-size: 10px;
+}
+
+
+/* Weekly Analytics */
+
+.weekly-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+
+    margin-top: 22px;
+}
+
+.weekly-stat {
+    min-width: 0;
+    min-height: 90px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 5px;
+
+    background: var(--purple-bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    text-align: center;
+}
+
+.weekly-stat strong {
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.weekly-stat span {
+    margin-top: 4px;
+    color: var(--text);
+    font-size: 10px;
+}
+
+#weekly-message {
+    margin-top: 15px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   16. ROADMAP SKILL CARDS
+===================================================== */
+
+.roadmap-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+
+    margin-top: 28px;
+}
+
+.roadmap-card {
+    min-width: 0;
+    padding: 24px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    transition: var(--transition);
+}
+
+.roadmap-card:hover {
+    border-color: #BCA4E5;
+    box-shadow: 0 10px 25px rgba(84, 38, 168, 0.08);
+    transform: translateY(-3px);
+}
+
+.roadmap-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.skill-icon-box {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--white);
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+.skill-title h3 {
+    color: var(--heading);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.skill-priority {
+    flex-shrink: 0;
+}
+
+.priority-high,
+.priority-medium,
+.priority-additional {
+    display: inline-block;
+    padding: 7px 9px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.priority-high {
+    color: #7C3D13;
+    background: #FFF0E4;
+}
+
+.priority-medium {
+    color: #80600C;
+    background: #FFF7DC;
+}
+
+.priority-additional {
+    color: var(--primary);
+    background: var(--purple-soft);
+}
+
+.skill-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin: 22px 0 10px;
+
+    color: var(--heading);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.skill-percentage {
+    color: var(--primary);
+}
+
+.skill-track {
+    height: 8px;
+}
+
+.roadmap-divider {
+    height: 1px;
+    margin: 22px 0;
+    background: var(--border);
+}
+
+.roadmap-card h4 {
+    margin-bottom: 14px;
+    color: var(--heading);
+    font-size: 14px;
+}
+
+.roadmap-card h4 i {
+    margin-right: 6px;
+    color: var(--primary);
+}
+
+.roadmap-topics {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.roadmap-topic {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 10px 12px;
+
+    color: var(--text);
+    background: #FAF8FE;
+
+    border: 1px solid #F0E9FA;
+    border-radius: 8px;
+
+    font-size: 12px;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.roadmap-topic:hover {
+    background: var(--purple-soft);
+    border-color: #D9C9F0;
+}
+
+.topic-checkbox {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+
+    margin-top: 2px;
+
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.roadmap-topic:has(.topic-checkbox:checked) {
+    color: var(--primary-dark);
+    background: #F0E9FA;
+    border-color: #D9C9F0;
+}
+
+.resource-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    margin-top: 22px;
+    padding: 12px 15px;
+
+    color: var(--white);
+    background: var(--primary);
+
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.resource-link:hover {
+    color: var(--white);
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.empty {
+    margin-top: 25px;
+    padding: 25px;
+
+    color: var(--text);
+    background: var(--purple-bg);
+
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   17. EXTRACTED RESUME
+===================================================== */
+
+.extracted-resume-section {
+    padding: 30px;
+}
+
+.extracted-resume-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.extracted-resume-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.resume-heading-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--white);
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.extracted-resume-title h2 {
+    color: var(--heading);
+    font-size: 20px;
+}
+
+.extracted-resume-title p {
+    margin-top: 5px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.resume-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    flex-shrink: 0;
+    padding: 9px 12px;
+
+    color: var(--primary);
+    background: var(--purple-soft);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.resume-content-wrapper {
+    margin-top: 22px;
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.resume-content-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 13px 17px;
+
+    color: var(--heading);
+    background: var(--purple-bg);
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.resume-content-top span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.resume-content-top i {
+    color: var(--primary);
+}
+
+.resume-content-label {
+    color: var(--primary);
+    font-size: 10px;
+}
+
+.resume-text {
+    max-height: 450px;
+    overflow-y: auto;
+
+    padding: 22px;
+
+    color: #374151;
+    background: var(--white);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.resume-text::-webkit-scrollbar {
+    width: 7px;
+}
+
+.resume-text::-webkit-scrollbar-track {
+    background: #F5F1FC;
+}
+
+.resume-text::-webkit-scrollbar-thumb {
+    background: #C8B7E6;
+    border-radius: 10px;
+}
+
+
+/* =====================================================
+   18. FIND MATCHING JOBS
+===================================================== */
+
+.find-jobs-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    margin-top: 28px;
+    padding: 28px;
+
+    background: linear-gradient(135deg, #FFFFFF, #F0E9FA);
+
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    box-shadow: var(--shadow);
+}
+
+.find-jobs-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    min-width: 0;
+}
+
+.find-jobs-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--white);
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    border-radius: 14px;
+    font-size: 22px;
+}
+
+.find-jobs-content h3 {
+    color: var(--heading);
+    font-size: 18px;
+}
+
+.find-jobs-content p {
+    margin-top: 5px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.find-jobs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    flex-shrink: 0;
+    padding: 13px 19px;
+
+    color: var(--white);
+    background: var(--primary);
+
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.find-jobs-btn:hover {
+    color: var(--white);
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.find-jobs-btn i {
+    transition: transform 0.3s ease;
+}
+
+.find-jobs-btn:hover i {
+    transform: translateX(4px);
+}
+
+
+/* =====================================================
+   19. FOOTER
+===================================================== */
+
+.footer {
+    width: 100%;
+
+    margin-top: 30px;
+    padding: 23px 15px;
+
+    color: var(--text);
+    text-align: center;
+
+    border-top: 1px solid var(--border);
+}
+
+.footer p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.footer strong {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.footer-divider {
+    margin: 0 7px;
+    color: #B9A8D8;
+}
+
+.footer-copyright {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px !important;
+}
+
+
+/* =====================================================
+   20. TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    body {
+        padding: 25px 15px;
+    }
+
+    .score-layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 25px;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .score-circle {
+        width: 190px;
+        height: 190px;
+    }
+
+    .score-circle::before {
+        width: 154px;
+        height: 154px;
+    }
+
+    .score-value {
+        font-size: 34px;
+    }
+
+    .roadmap-card-top {
+        flex-wrap: wrap;
+    }
+
+    .skill-priority {
+        margin-left: 56px;
+    }
+
+    .daily-learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .learning-extra-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .daily-task-card,
+    .streak-card,
+    .learning-extra-card {
+        padding: 18px;
+    }
+
+    .streak-calendar {
+        gap: 5px;
+    }
+
+    .streak-day {
+        min-height: 72px;
+    }
+}
+
+
+/* =====================================================
+   21. MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 18px 12px;
+    }
+
+    .header {
+        padding: 22px 18px 28px;
+    }
+
+    .header-content {
+        margin-top: 28px;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .header-content p {
+        font-size: 13px;
+    }
+
+    .card {
+        padding: 23px 19px;
+        margin-top: 20px;
+    }
+
+    .card h2 {
+        font-size: 20px;
+    }
+
+    .score-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding: 28px 0 5px;
+    }
+
+    .score-circle {
+        width: 190px;
+        height: 190px;
+    }
+
+    .score-circle::before {
+        width: 154px;
+        height: 154px;
+    }
+
+    .score-details {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .breakdown-list,
+    .job-list,
+    .skill-gap-list,
+    .daily-learning-grid,
+    .learning-extra-grid,
+    .roadmap-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .daily-learning-section {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .daily-task-card,
+    .streak-card,
+    .learning-extra-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .daily-section-heading {
+        align-items: center;
+    }
+
+    .daily-section-heading h3 {
+        font-size: 19px;
+    }
+
+    .streak-calendar {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .roadmap-title-area {
+        align-items: flex-start;
+    }
+
+    .roadmap-title-area h2 {
+        font-size: 21px;
+    }
+
+    .roadmap-main-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 19px;
+    }
+
+    .find-jobs-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 22px;
+    }
+
+    .find-jobs-btn {
+        width: 100%;
+    }
+
+    .extracted-resume-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .resume-status {
+        margin-left: 62px;
+    }
+
+    .skill-priority {
+        margin-left: 56px;
+    }
+}
+
+
+/* =====================================================
+   22. SMALL MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px 9px;
+    }
+
+    .header {
+        padding: 18px 14px 24px;
+        border-radius: 16px;
+    }
+
+    .header-top {
+        align-items: flex-start;
+    }
+
+    .back-home-btn {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .report-badge {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .header-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 23px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .header-content p {
+        font-size: 12px;
+    }
+
+    .card {
+        padding: 19px 14px;
+        border-radius: 14px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+    }
+
+    .score-header {
+        padding-bottom: 18px;
+    }
+
+    .score-details h3 {
+        font-size: 18px;
+    }
+
+    .score-details > p {
+        font-size: 12px;
+    }
+
+    .score-highlights {
+        gap: 8px;
+    }
+
+    .score-highlights span {
+        padding: 8px 9px;
+        font-size: 10px;
+    }
+
+    .skills {
+        gap: 8px;
+    }
+
+    .skill {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .breakdown-info {
+        align-items: flex-start;
+    }
+
+    .skill-name {
+        font-size: 12px;
+    }
+
+    .status {
+        font-size: 10px;
+    }
+
+    .job-item,
+    .skill-gap-card,
+    .roadmap-card {
+        padding: 17px;
+    }
+
+    .job-item h3,
+    .skill-gap-card h3 {
+        font-size: 17px;
+    }
+
+    .roadmap-section {
+        padding: 19px 14px;
+    }
+
+    .roadmap-title-area {
+        gap: 10px;
+    }
+
+    .roadmap-title-area h2 {
+        font-size: 18px;
+    }
+
+    .roadmap-title-area p {
+        font-size: 12px;
+    }
+
+    .roadmap-main-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 16px;
+    }
+
+    .overall-progress {
+        padding: 17px;
+    }
+
+    /* DAILY LEARNING GOALS */
+
+    .daily-learning-section {
+        width: 100%;
+        min-width: 0;
+        margin-top: 25px;
+    }
+
+    .daily-section-heading {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .daily-section-heading h3 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .daily-section-heading p {
+        font-size: 12px;
+    }
+
+    .streak-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .daily-learning-grid,
+    .learning-extra-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .daily-task-card,
+    .streak-card,
+    .learning-extra-card {
+        width: 100%;
+        min-width: 0;
+        padding: 16px;
+    }
+
+    .daily-card-heading {
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .daily-card-heading h4 {
+        font-size: 14px;
+    }
+
+    #daily-task-count,
+    #streak-count {
+        font-size: 10px;
+    }
+
+    .streak-description {
+        font-size: 11px;
+    }
+
+    .streak-calendar {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    .streak-day {
+        min-width: 0;
+        min-height: 65px;
+        padding: 5px 2px;
+        gap: 4px;
+    }
+
+    .streak-day-name {
+        font-size: 9px;
+    }
+
+    .streak-day-number {
+        font-size: 12px;
+    }
+
+    .learning-extra-card h3 {
+        font-size: 15px;
+    }
+
+    .learning-extra-card > p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .study-timer {
+        font-size: 29px;
+    }
+
+    .learning-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .learning-btn {
+        min-width: 0;
+        padding: 10px 5px;
+        font-size: 10px;
+        gap: 5px;
+    }
+
+    .target-input {
+        width: 100%;
+        font-size: 12px;
+    }
+
+    .badge-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .achievement-badge {
+        min-height: 110px;
+        padding: 10px 5px;
+    }
+
+    .achievement-badge > i {
+        font-size: 20px;
+    }
+
+    .achievement-badge strong {
+        font-size: 11px;
+    }
+
+    .achievement-badge small {
+        font-size: 9px;
+    }
+
+    .weekly-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .weekly-stat {
+        min-width: 0;
+        min-height: 78px;
+        padding: 9px 3px;
+    }
+
+    .weekly-stat strong {
+        font-size: 18px;
+    }
+
+    .weekly-stat span {
+        font-size: 9px;
+        line-height: 1.4;
+    }
+
+    .skill-title h3 {
+        font-size: 14px;
+    }
+
+    .skill-icon-box {
+        width: 39px;
+        height: 39px;
+        font-size: 17px;
+    }
+
+    .priority-high,
+    .priority-medium,
+    .priority-additional {
+        font-size: 9px;
+    }
+
+    .extracted-resume-title h2 {
+        font-size: 17px;
+    }
+
+    .extracted-resume-title p {
+        font-size: 11px;
+    }
+
+    .resume-status {
+        margin-left: 0;
+        font-size: 10px;
+    }
+
+    .resume-text {
+        padding: 15px;
+        font-size: 12px;
+    }
+
+    .resume-content-top {
+        padding: 11px;
+        font-size: 10px;
+    }
+
+    .find-jobs-content {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .find-jobs-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 18px;
+    }
+
+    .find-jobs-content h3 {
+        font-size: 15px;
+    }
+
+    .find-jobs-content p {
+        font-size: 11px;
+    }
+
+    .footer p {
+        font-size: 10px;
+    }
+}
+
+
+/* =====================================================
+   23. EXTRA SMALL DEVICES
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .report-badge {
+        font-size: 9px;
+    }
+
+    .card {
+        padding: 16px 12px;
+    }
+
+    .score-circle {
+        width: 170px;
+        height: 170px;
+    }
+
+    .score-circle::before {
+        width: 138px;
+        height: 138px;
+    }
+
+    .score-value {
+        font-size: 30px;
+    }
+
+    .roadmap-section {
+        padding: 16px 11px;
+    }
+
+    .daily-task-card,
+    .streak-card,
+    .learning-extra-card {
+        padding: 13px;
+    }
+
+    .streak-calendar {
+        gap: 3px;
+    }
+
+    .streak-day {
+        min-height: 57px;
+        padding: 4px 1px;
+    }
+
+    .streak-day-name {
+        font-size: 8px;
+    }
+
+    .streak-day-number {
+        font-size: 11px;
+    }
+
+    .learning-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .badge-list {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-badge {
+        min-height: 100px;
+    }
+
+    .weekly-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .weekly-stat {
+        min-height: 65px;
+    }
+
+    .weekly-stat strong {
+        font-size: 18px;
+    }
+
+    .weekly-stat span {
+        font-size: 10px;
+    }
+
+    .find-jobs-content {
+        flex-direction: column;
+    }
+
+    .score-highlights {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* =====================================================
+   24. ACCESSIBILITY
+===================================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(84, 38, 168, 0.3);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="header-top">
+        <a href="/" class="back-home-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Home
+        </a>
+
+        <span class="report-badge">
+            <i class="fa-solid fa-circle-check"></i>
+            Analysis Completed
+        </span>
+    </div>
+
+    <div class="header-content">
+
+        <div class="header-icon">
+            <i class="fa-solid fa-chart-pie"></i>
+        </div>
+
+        <h1>
+            Resume Analysis <span>Report</span>
+        </h1>
+
+        <p>
+            Your resume has been successfully analyzed.
+            Explore your skills, evaluate your profile and discover
+            opportunities to improve your career.
+        </p>
+
+    </div>
+
+</header>
+
+   
+<!-- RESUME SCORE -->
+
+<section class="card resume-score-card">
+
+    <div class="score-header">
+        <div>
+            <span class="score-tag">RESUME ANALYTICS</span>
+
+            <h2>
+                <i class="fa-solid fa-chart-pie"></i>
+                Resume Skill Match Score
+            </h2>
+
+            <p>Get insights into your technical skills and resume performance.</p>
+        </div>
+
+        
+    </div>
+
+    <div class="score-layout">
+
+        <!-- SCORE CIRCLE -->
+
+        <div class="score-circle" style="--score: {{ score }}%;">
+            <div class="score-value">
+                {{ score }}%
+                <span>Skill Match</span>
+            </div>
+        </div>
+
+        <!-- SCORE DETAILS -->
+
+        <div class="score-details">
+
+            <span class="score-overline">YOUR PERFORMANCE</span>
+
+            <h3>Your Skill Match Overview</h3>
+
+            <p>
+                Your resume matches <strong>{{ score }}%</strong> of the
+                predefined technical skills in our analysis.
+                Explore your results below to identify your strengths
+                and improve your professional profile.
+            </p>
+
+            <div class="progress-heading">
+                <span>Overall Skill Match</span>
+                <strong>{{ score }}%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill"
+                     style="width: {{ score }}%;">
+                </div>
+            </div>
+
+            <div class="score-highlights">
+                <span>
+                    <i class="fa-solid fa-bullseye"></i>
+                    15 Technical Skills
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                    Skill Improvement
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS FOUND -->
+
+<section class="card skills-found-card">
+
+    <div class="skills-header">
+
+        <span class="skills-tag">RESUME INSIGHTS</span>
+
+        <h2>
+            <i class="fa-solid fa-circle-check"></i>
+            Skills Found
+        </h2>
+
+        <p>
+            These technical skills were successfully identified in your resume.
+        </p>
+
+        <div class="skills-count">
+            <i class="fa-solid fa-layer-group"></i>
+            {{ skills|length }} Skills Detected
+        </div>
+
+    </div>
+
+    <div class="skills">
+
+        {% for skill in skills %}
+
+            <span class="skill">
+                <i class="fa-solid fa-check"></i>
+                {{ skill }}
+            </span>
+
+        {% else %}
+
+            <div class="empty-skills">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>No Matching Skills Found</h3>
+                <p>
+                    We couldn't identify matching technical skills in this resume.
+                    Try uploading a resume with clearly listed skills.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+
+<!-- SKILL MATCH BREAKDOWN -->
+
+<section class="card skill-breakdown-card">
+
+    <!-- HEADER -->
+
+    <div class="breakdown-header">
+
+        <span class="breakdown-tag">SKILL ANALYTICS</span>
+
+        <h2>
+            <i class="fa-solid fa-list-check"></i>
+            Skill Match Breakdown
+        </h2>
+
+        <p>
+            Get a detailed overview of the technical skills identified in your resume.
+        </p>
+
+        <div class="breakdown-summary">
+            <span>
+                <i class="fa-solid fa-chart-simple"></i>
+                Skill Detection Report
+            </span>
+        </div>
+
+    </div>
+
+    <!-- SKILL LIST -->
+
+    <div class="breakdown-list">
+
+        {% for item in skill_breakdown %}
+
+        <div class="breakdown-item">
+
+            <div class="breakdown-info">
+
+                <span class="skill-name">
+                    <i class="fa-solid fa-code"></i>
+                    {{ item.name }}
+                </span>
+
+                {% if item.matched %}
+
+                    <span class="status matched">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Detected
+                    </span>
+
+                {% else %}
+
+                    <span class="status not-matched">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                        Not Detected
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            <div class="breakdown-track">
+                <div class="breakdown-fill {% if item.matched %}is-matched{% endif %}"
+                     style="width: {% if item.matched %}100%{% else %}0%{% endif %};">
+                </div>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+    <!-- RECOMMENDED JOBS -->
+
+    
+<!-- RECOMMENDED JOBS -->
+
+<section class="card recommended-jobs-card">
+
+    <div class="jobs-section-header">
+
+        <span class="jobs-tag">CAREER OPPORTUNITIES</span>
+
+        <h2>
+            <i class="fa-solid fa-briefcase"></i>
+            Recommended Jobs
+        </h2>
+
+        <p class="section-description">
+            Job roles suggested based on skills detected in your resume.
+        </p>
+
+    </div>
+
+    {% if job_recommendations %}
+
+        <div class="job-list">
+
+            {% for job in job_recommendations %}
+
+            <div class="job-item">
+
+                <div class="job-card-top">
+
+                    <div class="job-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+
+                    <span class="job-label">Recommended Role</span>
+
+                </div>
+
+                <h3>{{ job.title }}</h3>
+
+                <p class="job-subtitle">
+                    Based on your resume skills
+                </p>
+
+                <div class="job-match-box">
+
+                    <div class="match-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <strong>{{ job.total_matched }}</strong>
+                        <span>Skills Matched</span>
+                    </div>
+
+                </div>
+
+                <div class="job-skills-heading">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Matching Skills
+                </div>
+
+                <div class="job-skills">
+
+                    {% for skill in job.matched_skills %}
+
+                        <span class="job-skill">
+                            <i class="fa-solid fa-check"></i>
+                            {{ skill }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="job-card-footer">
+                    <span>
+                        <i class="fa-solid fa-chart-line"></i>
+                        Skill Based Match
+                    </span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-jobs">
+            <i class="fa-solid fa-briefcase"></i>
+            <h3>No Matching Job Roles Found</h3>
+            <p>
+                Try adding more technical skills to your resume
+                to discover suitable career opportunities.
+            </p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+    <!-- JOB-WISE SKILL GAP ANALYSIS -->
+
+    
+<!-- JOB-WISE SKILL GAP ANALYSIS -->
+
+<section class="card skill-gap-section">
+
+    <div class="skill-gap-section-header">
+
+        <span class="skill-gap-tag">SKILL DEVELOPMENT</span>
+
+        <h2>
+            <i class="fa-solid fa-bullseye"></i>
+            Job-wise Skill Gap Analysis
+        </h2>
+
+        <p class="section-description">
+            Discover which skills you need to learn for each recommended job role.
+        </p>
+
+    </div>
+
+    {% if job_skill_gaps %}
+
+        <div class="skill-gap-list">
+
+            {% for job in job_skill_gaps %}
+
+            <div class="skill-gap-card">
+
+                <div class="skill-gap-top">
+
+                    <div class="skill-gap-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+
+                    <span class="skill-gap-label">
+                        Career Skill Gap
+                    </span>
+
+                </div>
+
+                <h3>{{ job.title }}</h3>
+
+                <p class="skill-gap-subtitle">
+                    Skills to improve for this role
+                </p>
+
+                <div class="skill-gap-count-box">
+
+                    <div class="skill-gap-count-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <div>
+                        <strong>{{ job.missing_count }}</strong>
+                        <span>Skills Missing</span>
+                    </div>
+
+                </div>
+
+                {% if job.missing_skills %}
+
+                    <div class="missing-skills-heading">
+                        <i class="fa-solid fa-book-open"></i>
+                        Skills to Learn
+                    </div>
+
+                    <div class="skill-gap-tags">
+
+                        {% for skill in job.missing_skills %}
+
+                            <span class="missing-skill-tag">
+                                <i class="fa-solid fa-plus"></i>
+                                {{ skill }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="no-gap-message">
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <div>
+                            <strong>Excellent Match!</strong>
+                            <p>
+                                All required skills from this role
+                                were detected in your resume.
+                            </p>
+                        </div>
+                    </div>
+
+                {% endif %}
+
+                <div class="skill-gap-footer">
+                    <span>
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        Learning Recommendation
+                    </span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-skill-gap">
+            <i class="fa-solid fa-bullseye"></i>
+
+            <h3>No Skill Gap Data Available</h3>
+
+            <p>
+                Add more technical skills to your resume
+                and try again.
+            </p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+    <!-- PERSONALIZED LEARNING ROADMAP -->
+
+    <!-- PERSONALIZED LEARNING ROADMAP -->
+
+    <section class="card roadmap-section" id="learning-roadmap">
+
+        <div class="roadmap-title-area">
+
+            <div>
+
+                <span class="roadmap-label">YOUR LEARNING JOURNEY</span>
+
+                <h2>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Personalized Learning Roadmap
+                </h2>
+
+                <p>
+                    Build your skills. Track your growth. Achieve your goals.
+                </p>
+
+            </div>
+
+            <div class="roadmap-main-icon">
+                <i class="fa-solid fa-rocket"></i>
+            </div>
+
+        </div>
+
+        {% if learning_roadmap %}
+
+        <!-- OVERALL PROGRESS -->
+
+        <div class="overall-progress">
+
+            <div class="progress-heading">
+
+                <div>
+                    <span class="progress-small-title">YOUR TOTAL PROGRESS</span>
+                    <h3>Learning Overview</h3>
+                </div>
+
+                <span id="overall-percentage">0%</span>
+
+            </div>
+
+            <div class="progress-track">
+                <div id="overall-progress-bar" class="progress-fill"></div>
+            </div>
+
+            <div class="overall-progress-footer">
+
+                <span id="overall-count">0 topics completed</span>
+
+                <span>
+                    Keep Going!
+                    <i class="fa-solid fa-bolt"></i>
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- DAILY LEARNING GOALS -->
+
+        <div class="daily-learning-section">
+
+            <div class="daily-section-heading">
+
+                <div>
+
+                    <span class="roadmap-label">STAY CONSISTENT</span>
+
+                    <h3>
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Daily Learning Goals
+                    </h3>
+
+                    <p>
+                        Small steps every day lead to big achievements.
+                    </p>
+
+                </div>
+
+                <div class="streak-icon">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+
+            </div>
+
+            <!-- DAILY TASKS AND STREAK -->
+
+            <div class="daily-learning-grid">
+
+                <!-- DAILY TASKS -->
+
+                <div class="daily-task-card">
+
+                    <div class="daily-card-heading">
+
+                        <h4>Today's Tasks</h4>
+
+                        <span id="daily-task-count">
+                            0/0 Completed
+                        </span>
+
+                    </div>
+
+                    <div id="daily-task-list">
+
+                        <p class="daily-loading">
+                            Your daily learning tasks will appear here.
+                        </p>
+
+                    </div>
+
+                    <div class="daily-progress-track">
+                        <div id="daily-progress-bar"></div>
+                    </div>
+
+                    <p id="daily-progress-text">
+                        0% completed
+                    </p>
+
+                </div>
+
+                <!-- LEARNING STREAK -->
+
+                <div class="streak-card">
+
+                    <div class="daily-card-heading">
+
+                        <h4>
+                            <i class="fa-solid fa-fire"></i>
+                            Learning Streak
+                        </h4>
+
+                        <span id="streak-count">0 Days</span>
+
+                    </div>
+
+                    <p class="streak-description">
+                        Complete your daily learning goals to build your streak.
+                    </p>
+
+                    <div id="streak-calendar" class="streak-calendar"></div>
+
+                    <div class="streak-footer">
+
+                        <span>
+                            <i class="fa-solid fa-trophy"></i>
+                            Consistency is the key!
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- NEW ADVANCED LEARNING FEATURES -->
+
+            <div class="learning-extra-grid">
+
+                <!-- STUDY TIME TRACKER -->
+
+                <div class="learning-extra-card">
+
+                    <h3>
+                        <i class="fa-solid fa-clock"></i>
+                        Study Time Tracker
+                    </h3>
+
+                    <p>
+                        Track how much time you spend learning every day.
+                    </p>
+
+                    <div class="study-timer" id="study-timer">
+                        00:00:00
+                    </div>
+
+                    <div class="learning-actions">
+
+                        <button type="button"
+                                class="learning-btn"
+                                id="study-start">
+
+                            <i class="fa-solid fa-play"></i>
+                            Start
+
+                        </button>
+
+                        <button type="button"
+                                class="learning-btn secondary"
+                                id="study-pause">
+
+                            <i class="fa-solid fa-pause"></i>
+                            Pause
+
+                        </button>
+
+                        <button type="button"
+                                class="learning-btn secondary"
+                                id="study-reset">
+
+                            <i class="fa-solid fa-rotate-left"></i>
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                    <p class="study-total" id="study-total">
+                        Today's Study Time: 0 minutes
+                    </p>
+
+                </div>
+
+                <!-- DAILY LEARNING TARGET -->
+
+                <div class="learning-extra-card">
+
+                    <h3>
+                        <i class="fa-solid fa-bullseye"></i>
+                        Daily Learning Target
+                    </h3>
+
+                    <p>
+                        Set your daily study time target and track your progress.
+                    </p>
+
+                    <input
+                        type="number"
+                        id="study-target"
+                        class="target-input"
+                        min="1"
+                        max="1440"
+                        value="60"
+                        placeholder="Enter target in minutes"
+                    >
+
+                    <div class="learning-progress-track">
+
+                        <div class="learning-progress-fill"
+                             id="target-progress">
+                        </div>
+
+                    </div>
+
+                    <p id="target-progress-text">
+                        0 / 60 minutes completed
+                    </p>
+
+                    <button type="button"
+                            class="learning-btn"
+                            id="save-target"
+                            style="margin-top:15px;">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Target
+
+                    </button>
+
+                </div>
+
+                <!-- ACHIEVEMENT BADGES -->
+
+                <div class="learning-extra-card">
+
+                    <h3>
+                        <i class="fa-solid fa-trophy"></i>
+                        Achievement Badges
+                    </h3>
+
+                    <p>
+                        Unlock achievements through consistent learning.
+                    </p>
+
+                    <div class="badge-list">
+
+                        <div class="achievement-badge"
+                             id="badge-first-task">
+
+                            <i class="fa-solid fa-star"></i>
+
+                            <strong>First Task</strong>
+
+                            <small>Complete your first task</small>
+
+                        </div>
+
+                        <div class="achievement-badge"
+                             id="badge-three-day">
+
+                            <i class="fa-solid fa-fire"></i>
+
+                            <strong>3-Day Streak</strong>
+
+                            <small>Learn for 3 days</small>
+
+                        </div>
+
+                        <div class="achievement-badge"
+                             id="badge-seven-day">
+
+                            <i class="fa-solid fa-medal"></i>
+
+                            <strong>7-Day Streak</strong>
+
+                            <small>Learn for 7 days</small>
+
+                        </div>
+
+                        <div class="achievement-badge"
+                             id="badge-ten-tasks">
+
+                            <i class="fa-solid fa-award"></i>
+
+                            <strong>10 Tasks</strong>
+
+                            <small>Complete 10 tasks</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- WEEKLY ANALYTICS -->
+
+                <div class="learning-extra-card">
+
+                    <h3>
+                        <i class="fa-solid fa-chart-line"></i>
+                        Weekly Learning Analytics
+                    </h3>
+
+                    <p>
+                        Check your learning performance over the last 7 days.
+                    </p>
+
+                    <div class="weekly-stats">
+
+                        <div class="weekly-stat">
+
+                            <strong id="weekly-time">0</strong>
+
+                            <span>Study Minutes</span>
+
+                        </div>
+
+                        <div class="weekly-stat">
+
+                            <strong id="weekly-tasks">0</strong>
+
+                            <span>Tasks Completed</span>
+
+                        </div>
+
+                        <div class="weekly-stat">
+
+                            <strong id="weekly-average">0</strong>
+
+                            <span>Daily Average (min)</span>
+
+                        </div>
+
+                    </div>
+
+                    <p id="weekly-message">
+                        Start learning to build your weekly report!
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+      <!-- ROADMAP SKILL CARDS -->
+
+<div class="roadmap-list">
+
+    {% for item in learning_roadmap %}
+
+    <div class="roadmap-card" data-skill="{{ item.skill }}">
+
+        <div class="roadmap-card-top">
+
+            <!-- SKILL TITLE WITH ICON -->
+            <div class="skill-title">
+
+                <div class="skill-icon-box">
+                    {% if item.skill == "Python Development" %}
+                        <i class="fa-brands fa-python"></i>
+                    {% elif item.skill == "Frontend Development" %}
+                        <i class="fa-solid fa-laptop-code"></i>
+                    {% elif item.skill == "Backend Development" %}
+                        <i class="fa-solid fa-server"></i>
+                    {% elif item.skill == "MySQL & Database" %}
+                        <i class="fa-solid fa-database"></i>
+                    {% elif item.skill == "Data Analysis" %}
+                        <i class="fa-solid fa-chart-line"></i>
+                    {% elif item.skill == "AI/ML Development" %}
+                        <i class="fa-solid fa-brain"></i>
+                    {% else %}
+                        <i class="fa-solid fa-code"></i>
+                    {% endif %}
+                </div>
+
+                <h3>{{ item.skill }}</h3>
+
+            </div>
+
+            <!-- PRIORITY BADGE -->
+            <div class="skill-priority">
+
+                {% if item.skill == "Python Development" or item.skill == "Backend Development" %}
+                    <span class="priority-high">Highest Priority</span>
+                {% elif item.skill == "Frontend Development" or item.skill == "MySQL & Database" %}
+                    <span class="priority-medium">High Priority</span>
+                {% elif item.skill == "Data Analysis" %}
+                    <span class="priority-medium">Medium Priority</span>
+                {% else %}
+                    <span class="priority-additional">Additional Skill</span>
+                {% endif %}
+
+            </div>
+
+        </div> <!-- roadmap-card-top close -->
+
+        <div class="skill-progress-heading">
+            <span>Skill Progress</span>
+            <span class="skill-percentage">0%</span>
+        </div>
+
+        <div class="progress-track skill-track">
+            <div class="progress-fill skill-progress-bar"></div>
+        </div>
+
+        <div class="roadmap-divider"></div>
+
+        <h4>
+            <i class="fa-solid fa-list-check"></i>
+            Topics to Master
+        </h4>
+
+        <div class="roadmap-topics">
+
+            {% for topic in item.topics %}
+
+            <label class="roadmap-topic">
+                <input
+                    type="checkbox"
+                    class="topic-checkbox"
+                    data-topic="{{ topic }}"
+                >
+                <span>{{ topic }}</span>
+            </label>
+
+            {% endfor %}
+
+        </div> <!-- roadmap-topics close -->
+
+        <a
+            href="{{ item.resource }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="resource-link"
+        >
+            Start Learning
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+
+    </div> <!-- roadmap-card close -->
+
+    {% endfor %}
+
+</div> <!-- roadmap-list close (bada div) -->
+
+{% else %}
+
+<p class="empty">
+    No additional learning roadmap available.
+</p>
+
+{% endif %}
+
+    </section>
+
+
+
+    <!-- EXTRACTED RESUME -->
+
+    
+<!-- EXTRACTED RESUME -->
+
+<section class="card extracted-resume-section">
+
+    <div class="extracted-resume-header">
+
+        <div class="extracted-resume-title">
+
+            <div class="resume-heading-icon">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+
+            <div>
+                <h2>Extracted Resume Text</h2>
+
+                <p>
+                    Review the text successfully extracted from your uploaded resume.
+                </p>
+            </div>
+
+        </div>
+
+        <span class="resume-status">
+            <i class="fa-solid fa-circle-check"></i>
+            Successfully Extracted
+        </span>
+
+    </div>
+
+    <div class="resume-content-wrapper">
+
+        <div class="resume-content-top">
+            <span>
+                <i class="fa-solid fa-file-alt"></i>
+                Resume Content
+            </span>
+
+            <span class="resume-content-label">
+                Extracted Text
+            </span>
+        </div>
+
+        <div class="resume-text">
+            {{ resume_text }}
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FIND MATCHING JOBS -->
+
+<div class="find-jobs-wrapper">
+
+    <div class="find-jobs-content">
+
+        <div class="find-jobs-icon">
+            <i class="fa-solid fa-briefcase"></i>
+        </div>
+
+        <div>
+            <h3>Ready to Explore Opportunities?</h3>
+
+            <p>
+                Discover job opportunities that match your skills
+                and technical profile.
+            </p>
+        </div>
+
+    </div>
+
+    <a href="/jobs?skills={{ skills|join(',')|urlencode }}"
+       class="find-jobs-btn">
+
+        <span>Find Matching Jobs</span>
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </a>
+
+</div>
+
+
+    <!-- FOOTER -->
+
+   
+<footer class="footer">
+
+    <p>
+        Designed &amp; Developed by
+        <strong>Rishav Raj</strong>
+        <span class="footer-divider">|</span>
+        Python Developer
+    </p>
+
+    <p class="footer-copyright">
+        &copy; 2026 AI JobMatch Pro. All rights reserved.
+    </p>
+
+</footer>
+
+</main>
+
+
+<!-- EXISTING ROADMAP PROGRESS JAVASCRIPT -->
+
+<script>
+
+// ==========================================
+// AI JOBMATCH PRO - COMPLETE LEARNING SYSTEM
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // ==========================================
+    // 1. ROADMAP PROGRESS
+    // ==========================================
+
+    const roadmapCards = document.querySelectorAll(".roadmap-card");
+    const roadmapStorageKey = "aiJobMatchRoadmapProgress";
+
+    let savedProgress = {};
+
+    try {
+        savedProgress = JSON.parse(
+            localStorage.getItem(roadmapStorageKey) || "{}"
+        );
+    } catch (error) {
+        savedProgress = {};
+    }
+
+    function updateOverallProgress() {
+
+        let totalTopics = 0;
+        let completedTopics = 0;
+
+        roadmapCards.forEach(card => {
+
+            card.querySelectorAll(".topic-checkbox").forEach(checkbox => {
+
+                totalTopics++;
+
+                if (checkbox.checked) {
+                    completedTopics++;
+                }
+
+            });
+
+        });
+
+        const percentage = totalTopics > 0
+            ? Math.round((completedTopics / totalTopics) * 100)
+            : 0;
+
+        const percentageText = document.getElementById("overall-percentage");
+        const progressBar = document.getElementById("overall-progress-bar");
+        const countText = document.getElementById("overall-count");
+
+        if (percentageText) {
+            percentageText.textContent = percentage + "%";
+        }
+
+        if (progressBar) {
+            progressBar.style.width = percentage + "%";
+        }
+
+        if (countText) {
+            countText.textContent =
+                completedTopics + " of " + totalTopics + " topics completed";
+        }
+    }
+
+    function updateSkillProgress(card) {
+
+        const checkboxes = card.querySelectorAll(".topic-checkbox");
+
+        const total = checkboxes.length;
+
+        const completed = Array.from(checkboxes).filter(
+            checkbox => checkbox.checked
+        ).length;
+
+        const percentage = total > 0
+            ? Math.round((completed / total) * 100)
+            : 0;
+
+        const percentageText = card.querySelector(".skill-percentage");
+        const progressBar = card.querySelector(".skill-progress-bar");
+
+        if (percentageText) {
+            percentageText.textContent = percentage + "%";
+        }
+
+        if (progressBar) {
+            progressBar.style.width = percentage + "%";
+        }
+    }
+
+    function saveRoadmapProgress() {
+
+        const progress = {};
+
+        roadmapCards.forEach(card => {
+
+            const skill = card.dataset.skill;
+
+            progress[skill] = [];
+
+            card.querySelectorAll(".topic-checkbox").forEach(checkbox => {
+
+                if (checkbox.checked) {
+                    progress[skill].push(checkbox.dataset.topic);
+                }
+
+            });
+
+        });
+
+        localStorage.setItem(
+            roadmapStorageKey,
+            JSON.stringify(progress)
+        );
+    }
+
+    roadmapCards.forEach(card => {
+
+        const skill = card.dataset.skill;
+        const completedTopics = savedProgress[skill] || [];
+
+        card.querySelectorAll(".topic-checkbox").forEach(checkbox => {
+
+            checkbox.checked = completedTopics.includes(
+                checkbox.dataset.topic
+            );
+
+            checkbox.addEventListener("change", function () {
+
+                updateSkillProgress(card);
+                updateOverallProgress();
+                saveRoadmapProgress();
+
+            });
+
+        });
+
+        updateSkillProgress(card);
+
+    });
+
+    updateOverallProgress();
+
+
+    // ==========================================
+    // 2. DAILY LEARNING GOALS & STREAK TRACKER
+    // ==========================================
+
+    const taskList = document.getElementById("daily-task-list");
+    const taskCount = document.getElementById("daily-task-count");
+    const dailyProgressBar = document.getElementById("daily-progress-bar");
+    const dailyProgressText = document.getElementById("daily-progress-text");
+
+    const streakCount = document.getElementById("streak-count");
+    const streakCalendar = document.getElementById("streak-calendar");
+
+    const dailyStorageKey = "aiJobMatchDailyLearning";
+
+    let dailyData = {};
+
+    try {
+        dailyData = JSON.parse(
+            localStorage.getItem(dailyStorageKey) || "{}"
+        );
+    } catch (error) {
+        dailyData = {};
+    }
+
+    dailyData.completedDays = dailyData.completedDays || {};
+    dailyData.dailyTasks = dailyData.dailyTasks || {};
+
+    function getDateKey(date) {
+
+        const year = date.getFullYear();
+
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return year + "-" + month + "-" + day;
+    }
+
+    function getTodayKey() {
+        return getDateKey(new Date());
+    }
+
+    function saveDailyData() {
+
+        localStorage.setItem(
+            dailyStorageKey,
+            JSON.stringify(dailyData)
+        );
+    }
+
+    const todayKey = getTodayKey();
+
+    if (!Array.isArray(dailyData.dailyTasks[todayKey])) {
+        dailyData.dailyTasks[todayKey] = [];
+    }
+
+    // Collect roadmap topics
+
+    const allTopics = [];
+
+    roadmapCards.forEach(card => {
+
+        const skill = card.dataset.skill;
+
+        card.querySelectorAll(".topic-checkbox").forEach(checkbox => {
+
+            allTopics.push({
+
+                id: skill + "-" + checkbox.dataset.topic,
+
+                skill: skill,
+
+                topic: checkbox.dataset.topic
+
+            });
+
+        });
+
+    });
+
+    // Select first three topics as daily tasks
+
+    const dailyTasks = allTopics.slice(0, 3);
+
+    function updateStreak() {
+
+        if (!streakCount) return;
+
+        let streak = 0;
+
+        const checkDate = new Date();
+
+        // If today is incomplete, count from yesterday
+
+        if (!dailyData.completedDays[getTodayKey()]) {
+
+            checkDate.setDate(checkDate.getDate() - 1);
+
+        }
+
+        while (dailyData.completedDays[getDateKey(checkDate)]) {
+
+            streak++;
+
+            checkDate.setDate(checkDate.getDate() - 1);
+
+        }
+
+        streakCount.textContent =
+            streak + (streak === 1 ? " Day" : " Days");
+
+        renderStreakCalendar();
+    }
+
+    
+function renderStreakCalendar() {
+
+    if (!streakCalendar) return;
+
+    streakCalendar.innerHTML = "";
+
+    const today = new Date();
+    const todayKey = getDateKey(today);
+
+    // Selected date defaults to today
+    let selectedDateKey = todayKey;
+
+    for (let i = 6; i >= 0; i--) {
+
+        const date = new Date();
+        date.setDate(today.getDate() - i);
+
+        const dateKey = getDateKey(date);
+        const isToday = dateKey === todayKey;
+        const isCompleted = !!dailyData.completedDays[dateKey];
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "streak-day";
+
+        if (isToday) {
+            button.classList.add("today", "selected");
+        }
+
+        if (isCompleted) {
+            button.classList.add("completed");
+        }
+
+        const dayName = document.createElement("span");
+        dayName.className = "streak-day-name";
+        dayName.textContent = date.toLocaleDateString("en-IN", {
+            weekday: "short"
+        });
+
+        const icon = document.createElement("i");
+        icon.className = isCompleted
+            ? "fa-solid fa-fire"
+            : "fa-regular fa-circle";
+            const monthName = document.createElement("span");
+monthName.className = "streak-month-name";
+
+monthName.textContent = date.toLocaleDateString("en-IN", {
+    month: "short"
+});
+
+const dayNumber = document.createElement("strong");
+dayNumber.className = "streak-day-number";
+dayNumber.textContent = date.getDate();
+
+button.append(dayName, monthName, dayNumber);
+
+        button.addEventListener("click", function () {
+
+            selectedDateKey = dateKey;
+
+            streakCalendar.querySelectorAll(".streak-day").forEach(btn => {
+                btn.classList.remove("selected");
+                btn.setAttribute("aria-pressed", "false");
+            });
+
+            button.classList.add("selected");
+            button.setAttribute("aria-pressed", "true");
+
+        });
+
+        button.setAttribute(
+            "aria-pressed",
+            isToday ? "true" : "false"
+        );
+
+        streakCalendar.appendChild(button);
+    }
+}
+
+
+    function updateDailyProgress() {
+
+        if (!taskList) return;
+
+        const checkboxes = taskList.querySelectorAll(
+            ".daily-task-checkbox"
+        );
+
+        const total = checkboxes.length;
+
+        const completed = Array.from(checkboxes).filter(
+            checkbox => checkbox.checked
+        ).length;
+
+        const percentage = total > 0
+            ? Math.round((completed / total) * 100)
+            : 0;
+
+        if (taskCount) {
+            taskCount.textContent = completed + "/" + total + " Completed";
+        }
+
+        if (dailyProgressBar) {
+            dailyProgressBar.style.width = percentage + "%";
+        }
+
+        if (dailyProgressText) {
+            dailyProgressText.textContent = percentage + "% completed";
+        }
+
+        // All tasks must be completed for the day to count
+
+        if (completed === total && total > 0) {
+
+            dailyData.completedDays[getTodayKey()] = true;
+
+        } else {
+
+            delete dailyData.completedDays[getTodayKey()];
+
+        }
+
+        saveDailyData();
+
+        updateStreak();
+
+        updateAchievements();
+    }
+
+    function renderDailyTasks() {
+
+        if (!taskList) return;
+
+        taskList.innerHTML = "";
+
+        if (dailyTasks.length === 0) {
+
+            taskList.textContent = "No learning topics available yet.";
+
+            updateDailyProgress();
+
+            return;
+        }
+
+        dailyTasks.forEach(task => {
+
+            const label = document.createElement("label");
+
+            label.className = "daily-task-item";
+
+            const checkbox = document.createElement("input");
+
+            checkbox.type = "checkbox";
+
+            checkbox.className = "daily-task-checkbox";
+
+            checkbox.checked = dailyData.dailyTasks[todayKey].includes(
+                task.id
+            );
+
+            const text = document.createElement("span");
+
+            text.textContent = task.skill + " - " + task.topic;
+
+            if (checkbox.checked) {
+                label.classList.add("completed");
+            }
+
+            checkbox.addEventListener("change", function () {
+
+                const completedTasks = dailyData.dailyTasks[todayKey];
+
+                if (checkbox.checked) {
+
+                    if (!completedTasks.includes(task.id)) {
+                        completedTasks.push(task.id);
+                    }
+
+                    label.classList.add("completed");
+
+                } else {
+
+                    dailyData.dailyTasks[todayKey] =
+                        completedTasks.filter(id => id !== task.id);
+
+                    label.classList.remove("completed");
+
+                }
+
+                updateDailyProgress();
+
+            });
+
+            label.appendChild(checkbox);
+
+            label.appendChild(text);
+
+            taskList.appendChild(label);
+
+        });
+
+        updateDailyProgress();
+    }
+
+    renderDailyTasks();
+    updateStreak();
+    saveDailyData();
+
+
+    // ==========================================
+    // 3. STUDY TIME TRACKER
+    // ==========================================
+
+    const timerDisplay = document.getElementById("study-timer");
+
+    const totalDisplay = document.getElementById("study-total");
+
+    const startButton = document.getElementById("study-start");
+
+    const pauseButton = document.getElementById("study-pause");
+
+    const resetButton = document.getElementById("study-reset");
+
+    const targetInput = document.getElementById("study-target");
+
+    const targetProgress = document.getElementById("target-progress");
+
+    const targetText = document.getElementById("target-progress-text");
+
+    const saveTargetButton = document.getElementById("save-target");
+
+    const studyStorageKey = "aiJobMatchStudyTime";
+
+    let studyData = {};
+
+    try {
+
+        studyData = JSON.parse(
+            localStorage.getItem(studyStorageKey) || "{}"
+        );
+
+    } catch (error) {
+
+        studyData = {};
+
+    }
+
+    studyData.dailyTime = studyData.dailyTime || {};
+
+    studyData.target = studyData.target || 60;
+
+    let sessionSeconds = 0;
+
+    let timerInterval = null;
+
+    function saveStudyData() {
+
+        localStorage.setItem(
+            studyStorageKey,
+            JSON.stringify(studyData)
+        );
+    }
+
+    function formatTime(seconds) {
+
+        const hours = Math.floor(seconds / 3600);
+
+        const minutes = Math.floor((seconds % 3600) / 60);
+
+        const remainingSeconds = seconds % 60;
+
+        return String(hours).padStart(2, "0") + ":" +
+            String(minutes).padStart(2, "0") + ":" +
+            String(remainingSeconds).padStart(2, "0");
+    }
+
+    function updateStudyUI() {
+
+        const today = getTodayKey();
+
+        const totalSeconds = studyData.dailyTime[today] || 0;
+
+        const target = studyData.target || 60;
+
+        if (timerDisplay) {
+            timerDisplay.textContent = formatTime(sessionSeconds);
+        }
+
+        const minutes = Math.floor(totalSeconds / 60);
+
+        if (totalDisplay) {
+
+            totalDisplay.textContent =
+                "Today's Study Time: " + minutes + " minutes";
+
+        }
+
+        const percentage = Math.min(
+            (minutes / target) * 100,
+            100
+        );
+
+        if (targetProgress) {
+            targetProgress.style.width = percentage + "%";
+        }
+
+        if (targetText) {
+
+            targetText.textContent =
+                minutes + " / " + target + " minutes completed";
+
+        }
+
+        updateAnalytics();
+
+        updateAchievements();
+    }
+
+    // START TIMER
+
+    if (startButton) {
+
+        startButton.addEventListener("click", function () {
+
+            if (timerInterval !== null) return;
+
+            timerInterval = setInterval(function () {
+
+                sessionSeconds++;
+
+                const today = getTodayKey();
+
+                studyData.dailyTime[today] =
+                    (studyData.dailyTime[today] || 0) + 1;
+
+                saveStudyData();
+
+                updateStudyUI();
+
+            }, 1000);
+
+        });
+    }
+
+    // PAUSE TIMER
+
+    if (pauseButton) {
+
+        pauseButton.addEventListener("click", function () {
+
+            if (timerInterval !== null) {
+
+                clearInterval(timerInterval);
+
+                timerInterval = null;
+
+            }
+
+        });
+    }
+
+    // RESET TIMER
+
+    if (resetButton) {
+
+        resetButton.addEventListener("click", function () {
+
+            if (timerInterval !== null) {
+
+                clearInterval(timerInterval);
+
+                timerInterval = null;
+
+            }
+
+            sessionSeconds = 0;
+
+            if (timerDisplay) {
+                timerDisplay.textContent = "00:00:00";
+            }
+
+        });
+    }
+
+    // DAILY TARGET
+
+    if (targetInput) {
+        targetInput.value = studyData.target;
+    }
+
+    if (saveTargetButton) {
+
+        saveTargetButton.addEventListener("click", function () {
+
+            const value = Number(targetInput.value);
+
+            if (
+                !Number.isInteger(value) ||
+                value < 1 ||
+                value > 1440
+            ) {
+
+                alert("Please enter a target between 1 and 1440 minutes.");
+
+                return;
+            }
+
+            studyData.target = value;
+
+            saveStudyData();
+
+            updateStudyUI();
+
+        });
+    }
+
+
+    // ==========================================
+    // 4. WEEKLY LEARNING ANALYTICS
+    // ==========================================
+
+    function updateAnalytics() {
+
+        let weeklyMinutes = 0;
+
+        let weeklyTasks = 0;
+
+        for (let i = 0; i < 7; i++) {
+
+            const date = new Date();
+
+            date.setDate(date.getDate() - i);
+
+            const key = getDateKey(date);
+
+            weeklyMinutes += Math.floor(
+                (studyData.dailyTime[key] || 0) / 60
+            );
+
+            const tasks = dailyData.dailyTasks &&
+                Array.isArray(dailyData.dailyTasks[key])
+                ? dailyData.dailyTasks[key]
+                : [];
+
+            weeklyTasks += tasks.length;
+        }
+
+        const weeklyTime = document.getElementById("weekly-time");
+
+        const weeklyTasksElement = document.getElementById("weekly-tasks");
+
+        const weeklyAverage = document.getElementById("weekly-average");
+
+        const weeklyMessage = document.getElementById("weekly-message");
+
+        if (weeklyTime) {
+            weeklyTime.textContent = weeklyMinutes;
+        }
+
+        if (weeklyTasksElement) {
+            weeklyTasksElement.textContent = weeklyTasks;
+        }
+
+        if (weeklyAverage) {
+            weeklyAverage.textContent = Math.round(weeklyMinutes / 7);
+        }
+
+        if (weeklyMessage) {
+
+            weeklyMessage.textContent = weeklyMinutes > 0
+                ? "Great work! Keep improving your learning consistency."
+                : "Start learning to build your weekly report.";
+
+        }
+    }
+
+
+    // ==========================================
+    // 5. ACHIEVEMENT BADGES
+    // ==========================================
+
+    function updateAchievements() {
+
+        let totalTasks = 0;
+
+        Object.values(dailyData.dailyTasks || {}).forEach(tasks => {
+
+            if (Array.isArray(tasks)) {
+                totalTasks += tasks.length;
+            }
+
+        });
+
+        let streak = 0;
+
+        const completedDays = dailyData.completedDays || {};
+
+        const currentDate = new Date();
+
+        if (!completedDays[getTodayKey()]) {
+            currentDate.setDate(currentDate.getDate() - 1);
+        }
+
+        for (let i = 0; i < 365; i++) {
+
+            const key = getDateKey(currentDate);
+
+            if (completedDays[key]) {
+
+                streak++;
+
+                currentDate.setDate(currentDate.getDate() - 1);
+
+            } else {
+
+                break;
+
+            }
+        }
+
+        const firstBadge = document.getElementById("badge-first-task");
+
+        const threeDayBadge = document.getElementById("badge-three-day");
+
+        const sevenDayBadge = document.getElementById("badge-seven-day");
+
+        const tenTaskBadge = document.getElementById("badge-ten-tasks");
+
+        if (firstBadge) {
+            firstBadge.classList.toggle("unlocked", totalTasks >= 1);
+        }
+
+        if (threeDayBadge) {
+            threeDayBadge.classList.toggle("unlocked", streak >= 3);
+        }
+
+        if (sevenDayBadge) {
+            sevenDayBadge.classList.toggle("unlocked", streak >= 7);
+        }
+
+        if (tenTaskBadge) {
+            tenTaskBadge.classList.toggle("unlocked", totalTasks >= 10);
+        }
+    }
+
+
+    // ==========================================
+    // 6. INITIAL DATA UPDATE
+    // ==========================================
+
+    updateStudyUI();
+
+    updateStreak();
+
+    updateAchievements();
+
+});
+
+</script>
+
+</body>
+</html>

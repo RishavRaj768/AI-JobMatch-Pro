@@ -1,0 +1,2443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI JobMatch Pro | Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+/* =====================================================
+   1. GLOBAL SETTINGS & THEME
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #F7F5FB;
+    --surface: #FFFFFF;
+    --card: #FFFFFF;
+    --border: #E9DFFF;
+    --primary: #5426A8;
+    --primary-dark: #3B167E;
+    --primary-light: #9261DF;
+    --light-purple: #F0E9FA;
+    --text: #29223A;
+    --muted: #81768F;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =====================================================
+   2. NAVBAR
+===================================================== */
+
+.navbar {
+    width: 100%;
+    min-height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border-bottom: 1px solid #EAE4F5;
+    box-shadow: 0 3px 15px rgba(59, 22, 126, 0.05);
+    position: relative;
+    z-index: 100;
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #25213A;
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #5426A8;
+    color: #FFFFFF;
+    border-radius: 12px;
+    font-size: 19px;
+    box-shadow: 0 4px 10px rgba(84, 38, 168, 0.20);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.logo-text strong {
+    color: #5426A8;
+    font-weight: 800;
+}
+
+.logo-text small {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    color: #9991A9;
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 17px;
+    color: #64748B;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 9px;
+    transition: all 0.25s ease;
+}
+
+.nav-links a i {
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: #5426A8;
+    background: #F5F0FC;
+}
+
+.nav-links a.active {
+    color: #5426A8;
+    background: #F0E9FA;
+    font-weight: 700;
+}
+
+/* PROFILE */
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 7px 12px 7px 7px;
+    border: 1px solid #EAE4F5;
+    border-radius: 12px;
+    background: #FFFFFF;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.profile:hover {
+    background: #FAF8FE;
+    border-color: #D5C4EF;
+}
+
+.avatar {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #5426A8, #7546CE);
+    color: #FFFFFF;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.profile-name {
+    color: #29223A;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-info small {
+    color: #8B8498;
+    font-size: 11px;
+}
+
+.profile-arrow {
+    color: #8B8498;
+    font-size: 11px;
+    margin-left: 5px;
+    transition: transform 0.25s ease;
+}
+
+.profile:hover .profile-arrow {
+    color: #5426A8;
+}
+
+/* HAMBURGER BUTTON */
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    background: #F3EDFC;
+    color: #5426A8;
+    border: 1px solid #E5D9F5;
+    border-radius: 10px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+/* =====================================================
+   3. MAIN CONTAINER
+===================================================== */
+
+.container {
+    width: 86%;
+    max-width: 1400px;
+    margin: 35px auto;
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   4. WELCOME BANNER
+===================================================== */
+
+.welcome {
+    width: 100%;
+    padding: 45px;
+    background: linear-gradient(120deg, #3B167E, #5426A8, #7546CE);
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(84, 38, 168, 0.12);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.welcome::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: 4%;
+    top: -140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    pointer-events: none;
+}
+
+.welcome::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: 23%;
+    bottom: -125px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    pointer-events: none;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.welcome-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 9px 15px;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.23);
+    border-radius: 30px;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0 auto 22px;
+}
+
+.welcome-tag i {
+    color: #FDE68A;
+    font-size: 13px;
+}
+
+.welcome h1 {
+    width: 100%;
+    color: #FFFFFF;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+    margin: 0 auto 18px;
+}
+
+.welcome h1 span {
+    color: #FFFFFF;
+}
+
+.welcome h3 {
+    width: 100%;
+    color: #F3E8FF;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    margin: 0 auto 15px;
+}
+
+.welcome p {
+    width: 100%;
+    max-width: 750px;
+    color: #E8DDFB;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: center;
+    margin: 0 auto 22px;
+}
+
+.welcome-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 22px;
+    background: #FFFFFF;
+    color: #5426A8;
+    border: 1px solid #FFFFFF;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.welcome-btn:hover {
+    background: #F0E9FA;
+    color: #3B167E;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.15);
+}
+
+.welcome-btn i {
+    transition: transform 0.3s ease;
+}
+
+.welcome-btn:hover i {
+    transform: translateX(4px);
+}
+
+/* =====================================================
+   5. QUICK ACTIONS SECTION HEADING
+===================================================== */
+
+.section-heading {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    margin: 35px auto 25px;
+}
+
+.heading-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.heading-icon {
+    display: none;
+}
+
+.heading-title h2 {
+    color: #29223A;
+    text-align: center;
+    margin: 0 0 10px;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.heading-title p {
+    color: #81768F;
+    text-align: center;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   6. QUICK ACTIONS GRID
+===================================================== */
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    text-align: left;
+}
+
+/* ACTION CARD */
+
+.action-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 25px;
+    background: #FFFFFF;
+    border: 1px solid #EAE4F5;
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(59, 22, 126, 0.04);
+    transition: all 0.3s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-6px);
+    border-color: #C9B4EB;
+    box-shadow: 0 12px 28px rgba(84, 38, 168, 0.11);
+}
+
+/* ACTION CARD HEADING */
+
+.action-heading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    width: 100%;
+    margin: 0 0 18px;
+}
+
+.action-heading h3 {
+    margin: 0;
+    padding: 0;
+    color: #29223A;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: left;
+}
+
+/* ACTION ICONS */
+
+.action-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 21px;
+    transition: transform 0.3s ease;
+}
+
+.action-card:hover .action-icon {
+    transform: scale(1.08);
+}
+
+.purple-icon {
+    background: #F0E9FA;
+    color: #5426A8;
+}
+
+.blue-icon {
+    background: #EDE9FE;
+    color: #6D28D9;
+}
+
+.orange-icon {
+    background: #FFF3E8;
+    color: #6D28D9;
+}
+
+/* ACTION CONTENT */
+
+.action-content {
+    margin-top: 10px;
+}
+
+.action-content p {
+    color: #817A8F;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 8px 0 22px;
+}
+
+/* ACTION FOOTER */
+
+.action-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #EEE8F7;
+}
+
+.action-footer span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    background: #5426A8;
+    color: #FFFFFF;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    transition: all 0.3s ease;
+}
+
+.action-footer i {
+    color: #5426A8;
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.action-card:hover .action-footer span {
+    background: #3B167E;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(84, 38, 168, 0.20);
+}
+
+.action-card:hover .action-footer i {
+    transform: translateX(5px);
+}
+
+/* =====================================================
+   7. CONTENT GRID / EXPLORE JOB ROLES
+===================================================== */
+
+.content-grid {
+    display: block;
+    width: 100%;
+    margin: 35px auto;
+}
+
+/* COMMON PANEL DESIGN */
+
+.panel {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 30px;
+    margin: 0;
+    border-radius: 20px;
+    background: #FFFFFF;
+    border: 1px solid #E9DFFF;
+    box-shadow: 0 6px 22px rgba(60, 30, 100, 0.07);
+}
+
+/* PANEL HEADING */
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.panel-heading > i {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #F0E9FA;
+    color: #5426A8;
+    font-size: 19px;
+}
+
+.panel-heading h2 {
+    color: #29223A;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* PANEL INTRO */
+
+.panel > p,
+.steps-intro {
+    color: #756C82;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+/* EXPLORE ROLES GRID */
+
+#explore-roles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* HEADING AND DESCRIPTION FULL WIDTH */
+
+#explore-roles > .panel-heading,
+#explore-roles > p {
+    grid-column: 1 / -1;
+}
+
+#explore-roles > .panel-heading {
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+#explore-roles > .panel-heading h2 {
+    text-align: center;
+}
+
+#explore-roles > p {
+    width: 100%;
+    text-align: center;
+    margin: 0 auto 10px;
+}
+
+/* ROLE CARDS */
+
+.role-item {
+    width: 100%;
+    min-width: 0;
+    padding: 22px;
+    margin: 0;
+    border: 1px solid #EAE3F4;
+    border-radius: 15px;
+    background: #FFFFFF;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.role-item:hover {
+    border-color: #B99AE8;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(84, 38, 168, 0.09);
+}
+
+/* ROLE TOP */
+
+.role-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.job-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #F0E9FA;
+    color: #5426A8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.job-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.job-info h3 {
+    color: #29223A;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 7px;
+}
+
+.job-info p {
+    color: #81768F;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.role-match {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #F0E9FA;
+    color: #5426A8;
+}
+
+/* ROLE DESCRIPTION */
+
+.role-description {
+    color: #71677D;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 18px 0;
+}
+
+/* ROLE BUTTONS */
+
+.role-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.role-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 16px;
+    border-radius: 9px;
+    background: #F0E9FA;
+    color: #5426A8;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.role-btn:hover {
+    background: #5426A8;
+    color: #FFFFFF;
+}
+
+/* REQUIRED SKILLS */
+
+.role-skills {
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid #EEE8F7;
+}
+
+.role-skills strong {
+    display: block;
+    color: #342747;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.skill-tags span {
+    padding: 7px 12px;
+    border-radius: 7px;
+    background: #F5F0FC;
+    color: #5426A8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =====================================================
+   8. DASHBOARD OVERVIEW - FOUR PANELS
+===================================================== */
+
+.dashboard-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    width: 100%;
+    margin: 35px auto;
+    padding: 0;
+    box-sizing: border-box;
+    align-items: start;
+}
+
+.dashboard-overview > .panel {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   9. YOUR NEXT STEPS
+===================================================== */
+
+.steps-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 25px 0 12px;
+    color: #40344F;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#steps-count {
+    color: #5426A8;
+    font-size: 14px;
+}
+
+.steps-progress-track {
+    height: 10px;
+    background: #EEE8F7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.steps-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5426A8, #9261DF);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.career-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.career-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #EAE3F4;
+    border-radius: 13px;
+    background: #FFFFFF;
+    transition: all 0.3s ease;
+}
+
+.career-step:hover {
+    background: #FAF7FF;
+    border-color: #C9B2EB;
+}
+
+.step-number {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #F0E9FA;
+    color: #5426A8;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.step-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.step-info h3 {
+    color: #30243F;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.step-info p {
+    color: #81768F;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.step-action {
+    color: #5426A8;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.step-action:hover {
+    color: #3B167E;
+}
+
+/* =====================================================
+   10. RECENT ACTIVITY
+===================================================== */
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px 0;
+    border-bottom: 1px solid #EEE8F7;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #F0E9FA;
+    color: #5426A8;
+    font-size: 16px;
+}
+
+.activity-info {
+    flex: 1;
+    color: #352A43;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.activity-info small {
+    display: block;
+    color: #91879D;
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+.activity-item time {
+    color: #91879D;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* =====================================================
+   11. SKILL PROGRESS
+===================================================== */
+
+.skill-row {
+    margin-top: 23px;
+}
+
+.skill-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 11px;
+}
+
+.skill-info span {
+    color: #3A2D4B;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.skill-info b {
+    color: #5426A8;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.skill-progress-track {
+    width: 100%;
+    height: 10px;
+    background: #EEE8F7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.skill-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5426A8, #9261DF);
+    border-radius: 20px;
+}
+
+/* =====================================================
+   12. RESUME IMPROVEMENT TIPS
+===================================================== */
+
+.tips-panel {
+    width: 100%;
+}
+
+
+.tip-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+
+/* TIP CARD */
+
+/* RESUME IMPROVEMENT TIPS */
+
+.tip-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* TIP CARD */
+
+.tip-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    width: 100%;
+    padding: 22px;
+
+    background: #FFFFFF;
+    border: 1px solid #E9E1F5;
+    border-radius: 14px;
+
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.tip-card:hover {
+    transform: translateY(-3px);
+    border-color: #9261DF;
+    box-shadow: 0 6px 18px rgba(84, 38, 168, 0.09);
+}
+
+/* LOGO + HEADING SAME LINE */
+
+.tip-card .tip-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+
+/* LOGO AND HEADING IN ONE LINE */
+
+.tip-card .tip-content {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    align-items: center;
+    column-gap: 12px;
+    width: 100%;
+}
+
+.tip-card .tip-icon {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tip-card .tip-content h3 {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 !important;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+}
+
+.tip-card .tip-content p {
+    grid-column: 1 / -1;
+    margin: 12px 0 0 !important;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* ICON COLORS */
+
+.project-icon {
+    color: #2563EB;
+    background: #EAF1FF;
+}
+
+.skills-icon {
+    color: #7C3AED;
+    background: #F1EAFE;
+}
+
+.ats-icon {
+    color: #D97706;
+    background: #FFF3DF;
+}
+
+/* HEADING AND LOGO ROW */
+
+.tip-content {
+    width: 100%;
+}
+
+.tip-card .tip-icon,
+.tip-content h3 {
+    display: inline-flex;
+    vertical-align: middle;
+}
+
+
+/* FORCE RESUME TIP HEADING COLORS */
+
+#next-steps ~ .tips-panel .tip-card:nth-child(1) h3 {
+    color:  #5426A8 !important;
+}
+
+#next-steps ~ .tips-panel .tip-card:nth-child(2) h3 {
+    color: #6B21D8 !important;
+}
+
+#next-steps ~ .tips-panel .tip-card:nth-child(3) h3 {
+    color:  #5426A8 !important;
+}
+
+
+.tip-content h3 {
+    align-items: center;
+    min-height: 42px;
+    margin: 0 0 0 12px;
+
+    color: #29223A;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+.tip-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+}
+
+.tip-heading {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100%;
+}
+
+.tip-heading .tip-icon {
+    flex: 0 0 42px;
+    margin: 0 !important;
+}
+
+.tip-heading h3 {
+    margin: 0 !important;
+    display: block !important;
+}
+
+.tip-card > p {
+    display: block !important;
+    width: 100%;
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.8;
+}
+
+.tip-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.tip-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.tip-heading .tip-icon {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.tip-heading h3 {
+    margin: 0;
+    color: #5426A8;
+}
+
+.project-icon {
+    color: #5426A8 !important;
+    background: #F0E9FA !important;
+}
+
+.tip-card p {
+    width: 100%;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.8;
+}
+.ats-icon {
+    color:  #5426A8;
+    background: #FFF3E3;
+}
+
+.ats-icon + h3 {
+    color:  #5426A8;
+}
+
+/* DESCRIPTION */
+
+.tip-content p {
+    margin: 12px 0 0;
+
+    color: #716B7D;
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+    .tip-card {
+        padding: 17px;
+    }
+
+    .tip-content h3 {
+        font-size: 15px;
+    }
+
+    .tip-content p {
+        font-size: 15px;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+    .tip-card {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .tip-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        font-size: 18px;
+    }
+
+    .tip-content h3 {
+        font-size: 14px;
+    }
+
+    .tip-content p {
+        font-size: 13px;
+    }
+}
+
+
+/* =====================================================
+   13. FOOTER
+===================================================== */
+
+.footer {
+    width: 100%;
+    padding: 25px 7%;
+    margin-top: 45px;
+    background: #FFFFFF;
+    border-top: 1px solid #EAE4F5;
+    text-align: center;
+    color: #81768F;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.footer strong {
+    color: #5426A8;
+    font-weight: 800;
+}
+
+.footer .copyright {
+    color: #9A92A6;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* =====================================================
+   14. TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .nav-links {
+        gap: 3px;
+    }
+
+    .nav-links a {
+        padding: 10px 11px;
+        font-size: 13px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .welcome {
+        padding: 38px;
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #explore-roles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel {
+        padding: 23px;
+    }
+
+    .panel-heading h2 {
+        font-size: 21px;
+    }
+}
+
+/* =====================================================
+   15. MOBILE NAVIGATION
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        min-height: auto;
+        padding: 15px 4%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        order: 2;
+        margin-left: auto;
+    }
+
+    .profile {
+        order: 1;
+        padding: 5px;
+    }
+
+    .profile-info,
+    .profile-arrow {
+        display: none;
+    }
+
+    .avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .nav-links {
+        display: none;
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        padding: 10px;
+        gap: 5px;
+        background: #FFFFFF;
+        border: 1px solid #EAE4F5;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(59,22,126,0.08);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px;
+        font-size: 13px;
+    }
+}
+
+/* =====================================================
+   16. MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 92%;
+        margin: 22px auto;
+    }
+
+    /* WELCOME */
+
+    .welcome {
+        padding: 30px 23px;
+        border-radius: 17px;
+    }
+
+    .welcome-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+
+    .welcome h3 {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .welcome p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .welcome-tag {
+        font-size: 9px;
+        padding: 8px 11px;
+    }
+
+    .welcome-highlights {
+        gap: 12px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .welcome-highlights span {
+        font-size: 12px;
+        justify-content: center;
+    }
+
+    .welcome-btn {
+        width: 100%;
+    }
+
+    /* SECTION HEADING */
+
+    .section-heading {
+        margin: 30px auto 18px;
+    }
+
+    .heading-title h2 {
+        font-size: 24px;
+    }
+
+    .heading-title p {
+        font-size: 12px;
+    }
+
+    /* QUICK ACTIONS */
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .action-card {
+        padding: 22px;
+    }
+
+    .action-heading h3 {
+        font-size: 19px;
+    }
+
+    .action-content p {
+        font-size: 13px;
+    }
+
+    .action-footer {
+        margin-top: 18px;
+    }
+
+    .action-footer span {
+        padding: 9px 16px;
+        font-size: 12px;
+    }
+
+    /* EXPLORE ROLES */
+
+    #explore-roles {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .panel-heading h2 {
+        font-size: 19px;
+    }
+
+    .role-item {
+        padding: 16px;
+    }
+
+    .role-actions {
+        flex-direction: column;
+    }
+
+    .role-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* DASHBOARD OVERVIEW */
+
+    .dashboard-overview {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .career-step {
+        flex-wrap: wrap;
+        padding: 14px;
+    }
+
+    .step-action {
+        margin-left: 52px;
+    }
+
+    .activity-item {
+        flex-wrap: wrap;
+    }
+
+    .activity-item time {
+        margin-left: 56px;
+    }
+
+    .tip-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        padding: 22px 5%;
+    }
+}
+
+/* =====================================================
+   17. SMALL MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .welcome {
+        padding: 25px 18px;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+
+    .welcome h3 {
+        font-size: 14px;
+    }
+
+    .welcome-tag {
+        font-size: 8px;
+        letter-spacing: 0.7px;
+    }
+
+    .heading-title h2 {
+        font-size: 21px;
+    }
+
+    .heading-title p {
+        font-size: 11px;
+    }
+
+    .role-top {
+        flex-wrap: wrap;
+    }
+
+    .role-match {
+        margin-left: auto;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-briefcase"></i>
+        </div>
+
+        <div class="logo-text">
+            <span>AI JobMatch <strong>Pro</strong></span>
+            <small>SMART CAREER PLATFORM</small>
+        </div>
+
+    </div>
+
+<!-- MOBILE MENU BUTTON -->
+
+<button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+    <i class="fa-solid fa-bars"></i>
+</button>
+
+
+    <!-- NAVIGATION LINKS -->
+
+    <div class="nav-links">
+
+        <a href="/">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="/dashboard" class="active">
+            <i class="fa-solid fa-table-columns"></i>
+            Dashboard
+        </a>
+
+        <a href="/jobs">
+            <i class="fa-solid fa-briefcase"></i>
+            Find Jobs
+        </a>
+
+    </div>
+
+
+    <!-- PROFILE SECTION -->
+
+    <div class="profile">
+
+        <div class="avatar">R</div>
+
+        <div class="profile-info">
+            <span class="profile-name">Rishav Raj</span>
+            <small>Python Developer</small>
+        </div>
+
+        <i class="fa-solid fa-chevron-down profile-arrow"></i>
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <!-- PROFESSIONAL WELCOME BANNER -->
+
+    <section class="welcome">
+
+        <div class="welcome-content">
+
+            <div class="welcome-tag">
+                <i class="fa-solid fa-sparkles"></i>
+                YOUR AI CAREER COMMAND CENTER
+            </div>
+
+            <h1>Welcome Back, <span>Rishav!</span></h1>
+
+            <h3>Your next career opportunity starts with a smarter plan.</h3>
+
+            <p>
+                Take control of your career journey with AI-powered resume analysis,
+                personalized job recommendations and skill development guidance.
+                Build your skills, explore opportunities and move closer to your goals.
+            </p>
+
+            <div class="welcome-highlights">
+
+            </div>
+
+            <a href="/upload-resume" class="welcome-btn">
+                Analyze Your Resume
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUICK ACTIONS HEADING -->
+
+    <section class="section-heading">
+
+        <div class="heading-title">
+
+            <div class="heading-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <div>
+                <h2>Quick Actions</h2>
+                <p>Everything you need to move forward in your career.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUICK ACTION CARDS -->
+
+<section class="quick-actions">
+
+    <!-- ANALYZE RESUME -->
+    <a href="/upload-resume" class="action-card">
+
+        <div class="action-heading">
+            <div class="action-icon purple-icon">
+                <i class="fa-solid fa-file-circle-check"></i>
+            </div>
+
+            <h3>Analyze Resume</h3>
+        </div>
+
+        <div class="action-content">
+            <p>
+                Upload your resume and let our AI-powered system analyze
+                your technical skills, experience, qualifications and
+                professional profile. Discover your strengths, identify
+                missing skills and get valuable insights to improve your
+                resume and increase your chances of finding the right job.
+            </p>
+        </div>
+
+        <div class="action-footer">
+            <span>Get Started</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+    </a>
+
+
+    <!-- EXPLORE JOBS -->
+    <a href="/jobs" class="action-card">
+
+        <div class="action-heading">
+            <div class="action-icon blue-icon">
+                <i class="fa-solid fa-briefcase"></i>
+            </div>
+
+            <h3>Explore Jobs</h3>
+        </div>
+
+        <div class="action-content">
+            <p>
+                Discover job opportunities that match your technical
+                skills, interests and career goals. Explore different
+                job roles, check required qualifications, compare your
+                existing skills with job requirements and identify
+                suitable opportunities to take the next step in your
+                professional career.
+            </p>
+        </div>
+
+        <div class="action-footer">
+            <span>Find Opportunities</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+    </a>
+
+
+    <!-- LEARNING ROADMAP -->
+    <a href="#learning-roadmap" class="action-card">
+
+        <div class="action-heading">
+            <div class="action-icon orange-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <h3>Learning Roadmap</h3>
+        </div>
+
+        <div class="action-content">
+            <p>
+                Build your technical knowledge with a personalized
+                learning roadmap designed to improve your skills and
+                career readiness. Follow structured learning topics,
+                focus on important technologies, strengthen your
+                fundamentals and track your progress as you work
+                towards becoming job-ready.
+            </p>
+        </div>
+
+        <div class="action-footer">
+            <span>Start Learning</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+    </a>
+
+</section>
+
+
+    <!-- EXPLORE JOB ROLES + CAREER ACTION PLAN -->
+    <section class="content-grid">
+
+        <!-- EXPLORE JOB ROLES -->
+        <div class="panel" id="explore-roles">
+
+            <div class="panel-heading">
+                <i class="fa-solid fa-briefcase"></i>
+                <h2>Explore Job Roles</h2>
+            </div>
+
+            <p style="color:var(--muted);font-size:12px;line-height:1.7;margin-top:-10px;margin-bottom:10px;">
+                Explore career opportunities, review required skills and find relevant jobs.
+            </p>
+
+            <div class="role-item">
+                <div class="role-top">
+                    <div class="job-icon"><i class="fa-brands fa-python"></i></div>
+                    <div class="job-info">
+                        <h3>Python Backend Developer</h3>
+                        <p>Python · Flask · SQL · REST API</p>
+                    </div>
+                    <span class="role-match">Explore</span>
+                </div>
+                <p class="role-description">Build backend systems, APIs and web applications using Python.</p>
+                <div class="role-actions">
+                    <a href="#skills-python" class="role-btn">View Required Skills</a>
+                    <a href="/jobs" class="role-btn">Find Matching Jobs <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="role-skills" id="skills-python">
+                    <strong>Required Skills</strong>
+                    <div class="skill-tags">
+                        <span>Python</span><span>Flask</span><span>SQL</span><span>REST API</span><span>Git</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="role-item">
+                <div class="role-top">
+                    <div class="job-icon"><i class="fa-solid fa-code"></i></div>
+                    <div class="job-info">
+                        <h3>Frontend Developer</h3>
+                        <p>HTML · CSS · JavaScript · React</p>
+                    </div>
+                    <span class="role-match">Explore</span>
+                </div>
+                <p class="role-description">Create responsive and interactive websites and user interfaces.</p>
+                <div class="role-actions">
+                    <a href="#skills-frontend" class="role-btn">View Required Skills</a>
+                    <a href="/jobs" class="role-btn">Find Matching Jobs <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="role-skills" id="skills-frontend">
+                    <strong>Required Skills</strong>
+                    <div class="skill-tags">
+                        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Git</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="role-item">
+                <div class="role-top">
+                    <div class="job-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <div class="job-info">
+                        <h3>Full Stack Developer</h3>
+                        <p>Python · Flask · JavaScript · SQL</p>
+                    </div>
+                    <span class="role-match">Explore</span>
+                </div>
+                <p class="role-description">Develop complete web applications, from frontend to backend.</p>
+                <div class="role-actions">
+                    <a href="#skills-fullstack" class="role-btn">View Required Skills</a>
+                    <a href="/jobs" class="role-btn">Find Matching Jobs <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="role-skills" id="skills-fullstack">
+                    <strong>Required Skills</strong>
+                    <div class="skill-tags">
+                        <span>Python</span><span>Flask</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="role-item">
+                <div class="role-top">
+                    <div class="job-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="job-info">
+                        <h3>Data Analyst</h3>
+                        <p>Python · SQL · Excel · Power BI</p>
+                    </div>
+                    <span class="role-match">Explore</span>
+                </div>
+                <p class="role-description">Analyze data, identify patterns and create meaningful reports.</p>
+                <div class="role-actions">
+                    <a href="#skills-data" class="role-btn">View Required Skills</a>
+                    <a href="/jobs" class="role-btn">Find Matching Jobs <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="role-skills" id="skills-data">
+                    <strong>Required Skills</strong>
+                    <div class="skill-tags">
+                        <span>Python</span><span>SQL</span><span>Excel</span><span>Power BI</span><span>Pandas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="role-item">
+                <div class="role-top">
+                    <div class="job-icon"><i class="fa-solid fa-brain"></i></div>
+                    <div class="job-info">
+                        <h3>Machine Learning Engineer</h3>
+                        <p>Python · ML · NumPy · Scikit-learn</p>
+                    </div>
+                    <span class="role-match">Explore</span>
+                </div>
+                <p class="role-description">Build intelligent models using data, algorithms and machine learning.</p>
+                <div class="role-actions">
+                    <a href="#skills-ml" class="role-btn">View Required Skills</a>
+                    <a href="/jobs" class="role-btn">Find Matching Jobs <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="role-skills" id="skills-ml">
+                    <strong>Required Skills</strong>
+                    <div class="skill-tags">
+                        <span>Python</span><span>NumPy</span><span>Pandas</span><span>Scikit-learn</span><span>ML</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="role-item">
+                <div class="role-top">
+                    <div class="job-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="job-info">
+                        <h3>Software Developer</h3>
+                        <p>Python · Java · SQL · DSA</p>
+                    </div>
+                    <span class="role-match">Explore</span>
+                </div>
+                <p class="role-description">Design, develop and maintain software applications and systems.</p>
+                <div class="role-actions">
+                    <a href="#skills-software" class="role-btn">View Required Skills</a>
+                    <a href="/jobs" class="role-btn">Find Matching Jobs <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="role-skills" id="skills-software">
+                    <strong>Required Skills</strong>
+                    <div class="skill-tags">
+                        <span>Python</span><span>Java</span><span>SQL</span><span>DSA</span><span>Git</span>
+                    </div>
+                </div>
+                </div>
+                </div>
+                </section>
+
+<!-- DASHBOARD OVERVIEW SECTION -->
+<section class="dashboard-overview">
+
+    <!-- 1. YOUR NEXT STEPS -->
+    <div class="panel" id="next-steps">
+
+        <div class="panel-heading">
+            <i class="fa-solid fa-list-check"></i>
+            <h2>Your Next Steps</h2>
+        </div>
+
+        <p class="steps-intro">
+            Complete these steps to move forward in your career.
+        </p>
+
+        <!-- PROGRESS HEADER -->
+        <div class="steps-progress-header">
+            <span>Career Progress</span>
+            <strong id="steps-count">0/6 Completed</strong>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="steps-progress-track">
+            <div class="steps-progress-fill" id="steps-progress-fill"></div>
+        </div>
+
+        <!-- CAREER STEPS -->
+        <div class="career-steps">
+
+            <div class="career-step">
+                <div class="step-check">
+                    <input type="checkbox" class="career-checkbox">
+                </div>
+                <div class="step-number">01</div>
+                <div class="step-info">
+                    <h3>Analyze Your Resume</h3>
+                    <p>Upload and analyze your resume.</p>
+                </div>
+                <a href="/upload-resume" class="step-action">Analyze Now</a>
+            </div>
+
+            <div class="career-step">
+                <div class="step-check">
+                    <input type="checkbox" class="career-checkbox">
+                </div>
+                <div class="step-number">02</div>
+                <div class="step-info">
+                    <h3>Identify Your Skill Gaps</h3>
+                    <p>Find the skills you need to improve.</p>
+                </div>
+                <a href="/upload-resume" class="step-action">Check Skills</a>
+            </div>
+
+            <div class="career-step">
+                <div class="step-check">
+                    <input type="checkbox" class="career-checkbox">
+                </div>
+                <div class="step-number">03</div>
+                <div class="step-info">
+                    <h3>Follow Your Learning Roadmap</h3>
+                    <p>Improve your technical knowledge.</p>
+                </div>
+                <a href="#skill-progress" class="step-action">View Progress</a>
+            </div>
+
+            <div class="career-step">
+                <div class="step-check">
+                    <input type="checkbox" class="career-checkbox">
+                </div>
+                <div class="step-number">04</div>
+                <div class="step-info">
+                    <h3>Build Practical Projects</h3>
+                    <p>Gain practical development experience.</p>
+                </div>
+                <a href="#explore-roles" class="step-action">Explore Skills</a>
+            </div>
+
+            <div class="career-step">
+                <div class="step-check">
+                    <input type="checkbox" class="career-checkbox">
+                </div>
+                <div class="step-number">05</div>
+                <div class="step-info">
+                    <h3>Prepare for Interviews</h3>
+                    <p>Strengthen your technical interview skills.</p>
+                </div>
+                <a href="#explore-roles" class="step-action">Review Roles</a>
+            </div>
+
+            <div class="career-step">
+                <div class="step-check">
+                    <input type="checkbox" class="career-checkbox">
+                </div>
+                <div class="step-number">06</div>
+                <div class="step-info">
+                    <h3>Apply for Matching Jobs</h3>
+                    <p>Explore and apply for suitable opportunities.</p>
+                </div>
+                <a href="/jobs" class="step-action">Find Jobs</a>
+            </div>
+
+        </div>
+    </div>
+<!-- 2. RESUME IMPROVEMENT TIPS -->
+    <div class="panel tips-panel">
+
+        <div class="panel-heading">
+            <i class="fa-solid fa-lightbulb"></i>
+            <h2>Resume Improvement Tips</h2>
+        </div>
+
+        <p>Improve your resume to increase your job opportunities.</p>
+
+        <div class="tip-grid">
+
+           
+<div class="tip-card">
+
+    <div class="tip-heading">
+        <div class="tip-icon project-icon">
+            <i class="fa-solid fa-code"></i>
+        </div>
+        <h3>Highlight Your Projects</h3>
+    </div>
+
+    <p>
+        Add your best academic, personal and practical projects to your resume.
+        Clearly explain the purpose of each project, the real-world problem it
+        solves, the technologies you used and your contributions.
+    </p>
+
+</div>
+
+<div class="tip-card">
+
+    <div class="tip-heading">
+        <div class="tip-icon skills-icon">
+            <i class="fa-solid fa-laptop-code"></i>
+        </div>
+
+        <h3>Add Relevant Skills</h3>
+    </div>
+
+    <p>
+        Include technical skills that are relevant to your target job roles and
+        industry requirements. Highlight programming languages, frameworks,
+        databases, development tools and other technical knowledge you have
+        actually learned.
+    </p>
+
+</div>
+<div class="tip-card">
+
+    <div class="tip-heading">
+        <div class="tip-icon ats-icon">
+            <i class="fa-solid fa-file-circle-check"></i>
+        </div>
+
+        <h3>Keep It ATS-Friendly</h3>
+    </div>
+
+    <p>
+        Create a professional and easy-to-read resume using simple formatting,
+        clear section headings and relevant industry keywords. Avoid unnecessary
+        graphics, complicated tables, excessive colors and decorative elements
+        that may affect ATS readability.
+    </p>
+
+</div>
+
+        </div>
+    </div>
+
+
+    <!-- 3. SKILL PROGRESS -->
+    <div class="panel" id="skill-progress">
+
+        <div class="panel-heading">
+            <i class="fa-solid fa-chart-line"></i>
+            <h2>Skill Progress</h2>
+        </div>
+
+        <p>Track your technical skill development.</p>
+
+        <div class="skill-list">
+
+            <div class="skill-row">
+                <div class="skill-info">
+                    <span>Python</span>
+                    <strong>80%</strong>
+                </div>
+                <div class="skill-progress-track">
+                    <div class="skill-progress-fill" style="width: 80%;"></div>
+                </div>
+            </div>
+
+            <div class="skill-row">
+                <div class="skill-info">
+                    <span>Flask</span>
+                    <strong>70%</strong>
+                </div>
+                <div class="skill-progress-track">
+                    <div class="skill-progress-fill" style="width: 70%;"></div>
+                </div>
+            </div>
+
+            <div class="skill-row">
+                <div class="skill-info">
+                    <span>SQL</span>
+                    <strong>65%</strong>
+                </div>
+                <div class="skill-progress-track">
+                    <div class="skill-progress-fill" style="width: 65%;"></div>
+                </div>
+            </div>
+
+            <div class="skill-row">
+                <div class="skill-info">
+                    <span>JavaScript</span>
+                    <strong>60%</strong>
+                </div>
+                <div class="skill-progress-track">
+                    <div class="skill-progress-fill" style="width: 60%;"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    
+
+    <!-- 4. RECENT ACTIVITY -->
+    <div class="panel">
+
+        <div class="panel-heading">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <h2>Recent Activity</h2>
+        </div>
+
+        <p>Keep track of your recent career activities.</p>
+
+        <div class="activity-list">
+
+            <div class="activity-item">
+                <div class="activity-icon">
+                    <i class="fa-solid fa-house"></i>
+                </div>
+                <div class="activity-info">
+                    <h3>Dashboard Accessed</h3>
+                    <p>You visited your career dashboard.</p>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <div class="activity-info">
+                    <h3>Resume Analysis</h3>
+                    <p>You completed a resume analysis.</p>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div class="activity-info">
+                    <h3>Explored Job Listings</h3>
+                    <p>You explored available job opportunities.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>
+        Designed & Developed by
+        <strong>Rishav Raj</strong> | Python Developer
+    </p>
+    <p class="copyright">
+        © 2026 AI JobMatch Pro. All rights reserved.
+    </p>
+</footer>
+
+<!-- CAREER PROGRESS SCRIPT -->
+<script>
+
+
+// MOBILE NAVBAR TOGGLE
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (!menuToggle || !navLinks) return;
+
+    menuToggle.addEventListener("click", function () {
+
+        const isOpen = navLinks.classList.toggle("show");
+
+        menuToggle.innerHTML = isOpen
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+
+    });
+
+});
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const checkboxes = document.querySelectorAll(".career-checkbox");
+    const countText = document.getElementById("steps-count");
+    const progressFill = document.getElementById("steps-progress-fill");
+    const steps = document.querySelectorAll(".career-step");
+
+    // Restore saved progress
+    checkboxes.forEach((checkbox, index) => {
+        checkbox.checked =
+            localStorage.getItem("career-step-" + index) === "true";
+    });
+
+    function updateProgress() {
+        let completed = 0;
+
+        checkboxes.forEach((checkbox, index) => {
+
+            if (checkbox.checked) {
+                completed++;
+                steps[index].classList.add("completed");
+            } else {
+                steps[index].classList.remove("completed");
+            }
+
+            localStorage.setItem(
+                "career-step-" + index,
+                checkbox.checked
+            );
+        });
+
+        countText.textContent = completed + "/6 Completed";
+
+        const percentage = (completed / checkboxes.length) * 100;
+        progressFill.style.width = percentage + "%";
+    }
+
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener("change", updateProgress);
+    });
+
+    updateProgress();
+
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const checkboxes = document.querySelectorAll(".career-checkbox");
+    const stepsCount = document.getElementById("steps-count");
+    const progressFill = document.getElementById("steps-progress-fill");
+
+    function updateCareerProgress() {
+
+        let completed = 0;
+
+        checkboxes.forEach((checkbox, index) => {
+
+            const step = checkbox.closest(".career-step");
+
+            if (checkbox.checked) {
+                completed++;
+                step.classList.add("completed");
+            } else {
+                step.classList.remove("completed");
+            }
+
+            // Save checkbox state
+            localStorage.setItem(
+                "career-step-" + index,
+                checkbox.checked
+            );
+
+        });
+
+        // Update completed count
+        stepsCount.textContent = completed + "/6 Completed";
+
+        // Update progress bar
+        progressFill.style.width = (completed / 6 * 100) + "%";
+    }
+
+    // Restore saved checkbox states
+    checkboxes.forEach((checkbox, index) => {
+
+        const savedState = localStorage.getItem("career-step-" + index);
+
+        checkbox.checked = savedState === "true";
+
+        // Update when checkbox changes
+        checkbox.addEventListener("change", updateCareerProgress);
+
+    });
+
+    // Initial progress calculation
+    updateCareerProgress();
+
+});
+
+</script>
+
+</body>
+</html>

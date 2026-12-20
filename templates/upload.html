@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Resume | AI JobMatch Pro</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #FFFFFF;
+            color: #211936;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* MAIN SECTION */
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 20px;
+        }
+
+        /* UPLOAD CARD */
+        .upload-card {
+            width: 100%;
+            max-width: 650px;
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid #E9DFFF;
+            box-shadow: 0 10px 35px rgba(84, 38, 168, 0.08);
+            text-align: center;
+        }
+
+        /* HEADING WITH LOGO */
+        .upload-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .upload-heading i {
+            color: #5426A8;
+            font-size: 30px;
+        }
+
+        .upload-heading h1 {
+            color: #5426A8;
+            font-size: 30px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .upload-description {
+            color: #64748B;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        /* UPLOAD AREA */
+        .upload-area {
+            border: 2px dashed #B99BE8;
+            background: #F5F1FC;
+            border-radius: 14px;
+            padding: 45px 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: #5426A8;
+            background: #EEE5FC;
+        }
+
+        .upload-area i {
+            font-size: 55px;
+            color: #5426A8;
+            margin-bottom: 18px;
+        }
+
+        .upload-area h3 {
+            color: #211936;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .browse-text {
+            color: #5426A8;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        /* FILE INFO */
+        .file-info {
+            display: none;
+            margin-top: 20px;
+            padding: 14px;
+            background: #F5F1FC;
+            border: 1px solid #E9DFFF;
+            border-radius: 9px;
+            color: #5426A8;
+            font-size: 14px;
+            text-align: left;
+            word-break: break-word;
+        }
+
+        .file-info i {
+            margin-right: 8px;
+        }
+
+        /* ERROR */
+        .error-message {
+            display: none;
+            color: #DC2626;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        /* BUTTON */
+        .upload-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #5426A8;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .upload-btn:hover {
+            background: #7546CE;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(84, 38, 168, 0.2);
+        }
+
+        .upload-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .upload-note {
+            color: #94A3B8;
+            font-size: 12px;
+            margin-top: 17px;
+        }
+/* FOOTER SECTION */
+.footer {
+    width: 100%;
+    margin-top: 15px;
+    padding: 0;
+    text-align: center;
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.footer strong {
+    color: #5426A8;
+    font-weight: 800;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    .footer {
+        font-size: 12px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- MAIN UPLOAD SECTION -->
+    <main class="main-content">
+
+        <div class="upload-card">
+
+            <!-- HEADING WITH LOGO -->
+            <div class="upload-heading">
+                <i class="fa-solid fa-file-arrow-up"></i>
+                <h1>Upload Your Resume</h1>
+            </div>
+
+            <p class="upload-description">
+                Upload your resume and let AI JobMatch Pro analyze
+                your skills, discover job opportunities, and help
+                you move forward in your career.
+            </p>
+
+            <!-- UPLOAD FORM -->
+            <form action="/upload-resume"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  id="uploadForm">
+
+                <div class="upload-area" id="uploadArea">
+
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                    <h3>Drag & Drop Your Resume</h3>
+
+                    <p>
+                        or <span class="browse-text">Browse Files</span>
+                    </p>
+
+                    <p>Supported format: PDF | Maximum size: 5 MB</p>
+
+                    <input type="file"
+                           name="resume"
+                           id="resumeInput"
+                           accept=".pdf,application/pdf"
+                           hidden
+                           required>
+
+                </div>
+
+                <!-- FILE INFORMATION -->
+                <div class="file-info" id="fileInfo">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span id="fileName"></span>
+                </div>
+
+                <!-- ERROR MESSAGE -->
+                <p class="error-message" id="errorMessage"></p>
+
+                <!-- SUBMIT BUTTON -->
+                <button type="submit" class="upload-btn" id="uploadBtn">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    Upload & Analyze Resume
+                </button>
+
+            </form>
+
+            <p class="upload-note">
+                <i class="fa-solid fa-lock"></i>
+                Your resume is securely processed.
+            </p>
+
+        
+
+   <!-- FOOTER SECTION -->
+<footer class="footer">
+    <p>
+        Designed &amp; Developed by <strong>Rishav Raj</strong>
+        | Python Developer
+        | &copy; 2026 AI JobMatch Pro. All rights reserved.
+    </p>
+</footer></div></main>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+const uploadArea = document.getElementById("uploadArea");
+const resumeInput = document.getElementById("resumeInput");
+const fileInfo = document.getElementById("fileInfo");
+const fileName = document.getElementById("fileName");
+const errorMessage = document.getElementById("errorMessage");
+const uploadForm = document.getElementById("uploadForm");
+
+const MAX_SIZE = 5 * 1024 * 1024;
+
+// OPEN FILE SELECTOR
+uploadArea.addEventListener("click", function () {
+    resumeInput.click();
+});
+
+// SHOW ERROR
+function showError(message) {
+    errorMessage.textContent = message;
+    errorMessage.style.display = "block";
+}
+
+// CLEAR MESSAGES
+function clearMessages() {
+    errorMessage.textContent = "";
+    errorMessage.style.display = "none";
+
+    fileInfo.style.display = "none";
+    fileName.textContent = "";
+}
+
+// VALIDATE FILE
+function validateFile(file) {
+
+    clearMessages();
+
+    if (!file) {
+        showError("Please select a resume.");
+        return false;
+    }
+
+    const isPDF =
+        file.name.toLowerCase().endsWith(".pdf") &&
+        (!file.type || file.type === "application/pdf");
+
+    if (!isPDF) {
+        showError("Only PDF files are allowed.");
+        resumeInput.value = "";
+        return false;
+    }
+
+    if (file.size === 0) {
+        showError("The selected file is empty.");
+        resumeInput.value = "";
+        return false;
+    }
+
+    if (file.size > MAX_SIZE) {
+        showError("Maximum file size is 5 MB.");
+        resumeInput.value = "";
+        return false;
+    }
+
+    fileName.textContent = file.name;
+    fileInfo.style.display = "block";
+
+    return true;
+}
+
+// FILE INPUT CHANGE
+resumeInput.addEventListener("change", function () {
+
+    if (this.files.length > 0) {
+        validateFile(this.files[0]);
+    } else {
+        clearMessages();
+    }
+
+});
+
+// DRAG OVER
+uploadArea.addEventListener("dragover", function (e) {
+    e.preventDefault();
+    uploadArea.classList.add("dragover");
+});
+
+// DRAG LEAVE
+uploadArea.addEventListener("dragleave", function (e) {
+    if (!uploadArea.contains(e.relatedTarget)) {
+        uploadArea.classList.remove("dragover");
+    }
+});
+
+// DROP FILE
+uploadArea.addEventListener("drop", function (e) {
+
+    e.preventDefault();
+    uploadArea.classList.remove("dragover");
+
+    const files = e.dataTransfer.files;
+
+    if (files.length === 0) {
+        return;
+    }
+
+    if (files.length > 1) {
+        resumeInput.value = "";
+        clearMessages();
+        showError("Please upload only one PDF file.");
+        return;
+    }
+
+    resumeInput.files = files;
+    validateFile(files[0]);
+
+});
+
+// FORM SUBMIT VALIDATION
+uploadForm.addEventListener("submit", function (e) {
+
+    if (!resumeInput.files.length) {
+        e.preventDefault();
+        showError("Please select your resume first.");
+        return;
+    }
+
+    if (!validateFile(resumeInput.files[0])) {
+        e.preventDefault();
+    }
+
+});
+
+
+    </script>
+
+</body>
+</html>

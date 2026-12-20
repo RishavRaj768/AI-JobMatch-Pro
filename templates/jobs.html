@@ -1,0 +1,1924 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Jobs | AI JobMatch Pro</title>
+
+<style>
+
+/* =====================================================
+   AI JOBMATCH PRO - FIND JOBS PAGE
+   WHITE + ROYAL PURPLE PROFESSIONAL THEME
+===================================================== */
+
+/* ================= GLOBAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --purple: #5426A8;
+    --purple-light: #7546CE;
+    --purple-dark: #3B167E;
+    --lavender: #F5F1FC;
+    --lavender-2: #EEE7FA;
+    --white: #FFFFFF;
+    --heading: #211936;
+    --text: #625B70;
+    --muted: #8A8397;
+    --border: #E7DDF5;
+    --green: #16865B;
+    --orange: #B7791F;
+    --shadow: 0 5px 20px rgba(64, 31, 112, 0.06);
+    --transition: all 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FFFFFF;
+    color: var(--heading);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select {
+    font-family: Arial, sans-serif;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: 86%;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+/* ================= NAVBAR ================= */
+
+.main-navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 19px 7%;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(49, 25, 91, 0.04);
+}
+
+.nav-logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--heading);
+    white-space: nowrap;
+}
+
+.nav-logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+}
+
+.nav-links a {
+    position: relative;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 9px 0;
+    border-bottom: 3px solid transparent;
+    transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--purple);
+}
+
+.nav-links a.active {
+    border-bottom-color: var(--purple);
+}
+
+.nav-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--heading);
+    white-space: nowrap;
+}
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        135deg,
+        var(--purple),
+        var(--purple-light)
+    );
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* ================= HERO SECTION ================= */
+
+.hero {
+    margin: 35px 7% 30px;
+    padding: 55px 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(
+        120deg,
+        #3B167E,
+        #5426A8,
+        #7546CE
+    );
+    border-radius: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 270px;
+    height: 270px;
+    right: 5%;
+    top: -110px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.09);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: 20%;
+    bottom: -125px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-tag {
+    display: inline-block;
+    padding: 9px 16px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 19px;
+}
+
+.hero h1 {
+    width: 100%;
+    font-size: clamp(27px, 3vw, 38px);
+    line-height: 1.3;
+    margin: 0 auto 15px;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.hero p {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #E8DDFB;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* ================= SEARCH SECTION ================= */
+
+.search-panel {
+    background: #FFFFFF;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.search-heading {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    color: var(--heading);
+}
+
+.search-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px auto auto;
+    gap: 12px;
+    align-items: center;
+}
+
+.search-input,
+.search-select {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 16px;
+    background: #FAF8FD;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    color: var(--heading);
+    outline: none;
+    transition: var(--transition);
+}
+
+.search-input::placeholder {
+    color: #9991A8;
+}
+
+.search-input:focus,
+.search-select:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(84,38,168,0.09);
+}
+
+.search-btn,
+.clear-btn {
+    padding: 15px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    white-space: nowrap;
+}
+
+.search-btn {
+    background: var(--purple);
+    color: white;
+}
+
+.search-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-2px);
+}
+
+.clear-btn {
+    background: var(--lavender-2);
+    color: var(--purple);
+}
+
+.clear-btn:hover {
+    background: #E3D6F7;
+}
+
+/* ================= DASHBOARD HEADING ================= */
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 36px 0 22px;
+}
+
+.dashboard-heading h2 {
+    font-size: 25px;
+    line-height: 1.4;
+    color: var(--heading);
+    margin-bottom: 8px;
+}
+
+.dashboard-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.jobs-count {
+    background: var(--lavender);
+    color: var(--purple);
+    border: 1px solid var(--border);
+    padding: 11px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* ================= SUMMARY CARDS ================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 23px 0 38px;
+}
+
+.summary-card {
+    min-width: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 23px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    border-color: #C6B1E8;
+    box-shadow: 0 8px 22px rgba(84,38,168,0.09);
+}
+
+.summary-card h3 {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.summary-card strong {
+    display: block;
+    font-size: 30px;
+    color: var(--purple);
+    overflow-wrap: anywhere;
+}
+
+/* ================= JOB SECTION ================= */
+
+.jobs-section {
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+}
+
+.job-results {
+    min-width: 0;
+}
+
+/* ================= FILTER SIDEBAR ================= */
+
+.filter-sidebar {
+    min-width: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 23px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 100px;
+}
+
+.filter-sidebar h3 {
+    font-size: 19px;
+    margin-bottom: 24px;
+    color: var(--heading);
+}
+
+.filter-group {
+    margin-bottom: 24px;
+}
+
+.filter-group > label:first-child {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 13px;
+    color: var(--heading);
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 13px 0;
+    font-size: 13px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.filter-option input {
+    accent-color: var(--purple);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.sidebar-clear {
+    width: 100%;
+    padding: 13px;
+    background: var(--lavender);
+    color: var(--purple);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.sidebar-clear:hover {
+    background: var(--lavender-2);
+    border-color: #C6B1E8;
+}
+
+/* ================= JOB LISTING HEADING ================= */
+
+.listing-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.listing-heading h2 {
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--heading);
+}
+
+.results-info {
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: bold;
+    background: var(--lavender);
+    padding: 9px 13px;
+    border-radius: 20px;
+}
+
+/* ================= JOB CARDS ================= */
+
+.job-card {
+    min-width: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.job-card:hover {
+    border-color: #BCA4E5;
+    box-shadow: 0 9px 25px rgba(84,38,168,0.10);
+    transform: translateY(-3px);
+}
+
+.job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.job-top > div:first-child {
+    min-width: 0;
+}
+
+.job-card h3 {
+    color: var(--heading);
+    font-size: 20px;
+    line-height: 1.4;
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+}
+
+.company {
+    color: var(--purple);
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.job-description {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.job-match-badge {
+    background: var(--lavender);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    min-width: 90px;
+    flex-shrink: 0;
+    padding: 12px;
+    text-align: center;
+    color: var(--purple);
+}
+
+.job-match-badge strong {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.job-match-badge span {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* ================= JOB META ================= */
+
+.job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 17px 0;
+}
+
+.job-meta span {
+    background: #F7F4FC;
+    color: var(--text);
+    border: 1px solid #EEE7F7;
+    padding: 8px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* ================= JOB SKILLS ================= */
+
+.skills {
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.8;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+/* ================= JOB MATCH ================= */
+
+.job-match {
+    min-width: 0;
+    background: #FAF8FD;
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 11px;
+    margin-top: 17px;
+}
+
+.match-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--purple);
+}
+
+.match-bar {
+    width: 100%;
+    height: 9px;
+    background: #E8E0F2;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 13px 0;
+}
+
+.match-progress {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #5426A8,
+        #9670DD
+    );
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.matched-skills {
+    color: var(--green);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.missing-skills {
+    color: var(--orange);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+/* ================= APPLY BUTTON ================= */
+
+.apply-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 12px 23px;
+    background: var(--purple);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.apply-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-2px);
+}
+
+/* ================= NO RESULTS ================= */
+
+.no-results {
+    display: none;
+    text-align: center;
+    background: var(--lavender);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 50px 22px;
+}
+
+.no-results h2 {
+    color: var(--purple);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.no-results p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ================= BACK LINK ================= */
+
+.back-link {
+    display: inline-block;
+    margin: 32px 0;
+    color: var(--purple);
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    color: var(--purple-dark);
+    transform: translateX(-3px);
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    margin-top: 20px;
+    background: #F7F4FC;
+    border-top: 1px solid var(--border);
+    padding: 27px 7%;
+    text-align: center;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.footer p {
+    overflow-wrap: anywhere;
+}
+
+.footer strong {
+    color: var(--purple);
+}
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .main-navbar {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .nav-links {
+        gap: 23px;
+    }
+
+    .search-box {
+        grid-template-columns: minmax(0, 1fr) 1fr;
+    }
+
+    .search-btn,
+    .clear-btn {
+        width: 100%;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .jobs-section {
+        grid-template-columns: 225px minmax(0, 1fr);
+        gap: 20px;
+    }
+}
+
+/* =====================================================
+   SMALL TABLET
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .main-navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-logo {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 28px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .nav-profile span {
+        display: none;
+    }
+
+    .hero {
+        margin: 25px 4% 25px;
+        padding: 42px 25px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .search-panel {
+        padding: 21px;
+    }
+
+    .jobs-section {
+        grid-template-columns: 1fr;
+        gap: 23px;
+    }
+
+    .filter-sidebar {
+        position: static;
+        width: 100%;
+    }
+
+    .filter-group {
+        margin-bottom: 20px;
+    }
+
+    .dashboard-heading h2 {
+        font-size: 22px;
+    }
+
+    .summary-card {
+        padding: 19px;
+    }
+
+    .job-card {
+        padding: 20px;
+    }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 520px) {
+
+    .main-navbar {
+        padding: 13px 4%;
+        gap: 12px;
+    }
+
+    .nav-logo {
+        font-size: 19px;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .profile-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hero {
+        margin: 20px 15px;
+        padding: 36px 18px;
+        border-radius: 16px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+        line-height: 1.4;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .hero-tag {
+        font-size: 10px;
+        padding: 8px 12px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .search-panel {
+        padding: 18px;
+    }
+
+    .search-heading {
+        font-size: 19px;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr;
+    }
+
+    .search-input,
+    .search-select {
+        padding: 14px;
+    }
+
+    .search-btn,
+    .clear-btn {
+        width: 100%;
+        padding: 14px;
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+        margin-top: 28px;
+    }
+
+    .dashboard-heading h2 {
+        font-size: 20px;
+    }
+
+    .dashboard-heading p {
+        font-size: 13px;
+    }
+
+    .jobs-count {
+        font-size: 12px;
+        padding: 9px 13px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .summary-card h3 {
+        font-size: 11px;
+        margin-bottom: 11px;
+    }
+
+    .summary-card strong {
+        font-size: 24px;
+    }
+
+    .filter-sidebar {
+        padding: 19px;
+    }
+
+    .listing-heading h2 {
+        font-size: 19px;
+    }
+
+    .results-info {
+        font-size: 11px;
+    }
+
+    .job-card {
+        padding: 16px;
+    }
+
+    .job-top {
+        gap: 10px;
+    }
+
+    .job-card h3 {
+        font-size: 17px;
+    }
+
+    .company {
+        font-size: 13px;
+    }
+
+    .job-description {
+        font-size: 13px;
+    }
+
+    .job-match-badge {
+        min-width: 72px;
+        padding: 9px 6px;
+    }
+
+    .job-match-badge strong {
+        font-size: 19px;
+    }
+
+    .job-match-badge span {
+        font-size: 9px;
+    }
+
+    .job-meta {
+        gap: 7px;
+    }
+
+    .job-meta span {
+        font-size: 11px;
+        padding: 7px 9px;
+    }
+
+    .job-match {
+        padding: 13px;
+    }
+
+    .apply-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .footer {
+        padding: 23px 5%;
+        font-size: 12px;
+    }
+}
+
+/* =====================================================
+   EXTRA SMALL MOBILE
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .nav-logo {
+        font-size: 17px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 22px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .summary-grid {
+        gap: 8px;
+    }
+
+    .summary-card {
+        padding: 12px;
+    }
+
+    .summary-card h3 {
+        font-size: 10px;
+    }
+
+    .summary-card strong {
+        font-size: 21px;
+    }
+
+    .job-top {
+        flex-wrap: wrap;
+    }
+
+    .job-match-badge {
+        min-width: 85px;
+    }
+
+    .listing-heading {
+        align-items: flex-start;
+    }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(84, 38, 168, 0.3);
+    outline-offset: 3px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="main-navbar">
+
+    <div class="nav-logo">
+        <span>AI</span> JobMatch Pro
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/jobs" class="active">Find Jobs</a>
+    </div>
+
+    <div class="nav-profile">
+        <div class="profile-avatar">R</div>
+        <span>Rishav Raj</span>
+    </div>
+
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">YOUR AI CAREER ASSISTANT</span>
+
+        <h1>Find Your Perfect Job<br>With Smart AI Matching</h1>
+
+        <p>
+            Discover exciting career opportunities, analyze your resume
+            skills and explore job recommendations powered by AI.
+            Take the next step towards your dream career.
+        </p>
+
+    </div>
+
+</section>
+
+<div class="container">
+
+    <!-- SEARCH SECTION -->
+
+    <section class="search-panel">
+
+        <h2 class="search-heading">Explore Job Opportunities</h2>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="jobSearch"
+                class="search-input"
+                placeholder="Search job title, company or skills..."
+            >
+
+            <select id="workMode" class="search-select">
+                <option value="all">All Work Modes</option>
+                <option value="remote">Remote</option>
+                <option value="office">Office</option>
+                <option value="hybrid">Hybrid</option>
+            </select>
+
+            <button class="search-btn" onclick="filterJobs()">
+                Search Jobs
+            </button>
+
+            <button class="clear-btn" onclick="clearFilters()">
+                Clear
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- DASHBOARD HEADING -->
+
+    <div class="dashboard-heading">
+
+        <div>
+            <h2>Your Resume-Based Job Matches</h2>
+            <p>Discover opportunities that match your skills and career goals.</p>
+        </div>
+
+        <span class="jobs-count" id="totalJobsLabel">
+            20 Demo Jobs Found
+        </span>
+
+    </div>
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <h3>Top Match</h3>
+            <strong id="topMatch">0%</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Matched Skills</h3>
+            <strong id="matchedCount">0</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Missing Skills</h3>
+            <strong id="missingCount">0</strong>
+        </div>
+
+        <div class="summary-card">
+            <h3>Recommended Roles</h3>
+            <strong id="recommendedCount">0</strong>
+        </div>
+
+    </div>
+
+    <!-- JOB LISTING SECTION -->
+
+    <section class="jobs-section">
+
+        <!-- FILTER SIDEBAR -->
+
+        <aside class="filter-sidebar">
+
+            <h3>Filter Jobs</h3>
+
+            <!-- WORK MODE FILTER -->
+
+            <div class="filter-group">
+
+                <label>Work Mode</label>
+
+                <label class="filter-option">
+                    <input type="radio" name="sidebarMode" value="all" checked>
+                    All Work Modes
+                </label>
+
+                <label class="filter-option">
+                    <input type="radio" name="sidebarMode" value="remote">
+                    Remote
+                </label>
+
+                <label class="filter-option">
+                    <input type="radio" name="sidebarMode" value="office">
+                    Office
+                </label>
+
+                <label class="filter-option">
+                    <input type="radio" name="sidebarMode" value="hybrid">
+                    Hybrid
+                </label>
+
+            </div>
+
+            <!-- EXPERIENCE FILTER -->
+
+            <div class="filter-group">
+
+                <label>Experience</label>
+
+                <label class="filter-option">
+                    <input type="radio" name="experience" value="all" checked>
+                    All Experience
+                </label>
+
+                <label class="filter-option">
+                    <input type="radio" name="experience" value="Fresher">
+                    Fresher
+                </label>
+
+                <label class="filter-option">
+                    <input type="radio" name="experience" value="Internship">
+                    Internship
+                </label>
+
+                <label class="filter-option">
+                    <input type="radio" name="experience" value="0–1 Year">
+                    0–1 Year
+                </label>
+
+            </div>
+
+            <button class="sidebar-clear" onclick="clearFilters()">
+                Reset Filters
+            </button>
+
+        </aside>
+
+        <!-- JOB RESULTS -->
+
+        <div class="job-results">
+
+            <div class="listing-heading">
+
+                <h2>Top Job Matches</h2>
+
+                <span class="results-info" id="resultsInfo">
+                    Showing 20 demo jobs
+                </span>
+
+            </div>
+
+            <div id="jobList"></div>
+
+            <div class="no-results" id="noResults">
+
+                <h2>No Jobs Found!</h2>
+
+                <p>
+                    Try another job title, company, skill or work mode.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <a href="/" class="back-link">← Back to Home</a>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <p>
+        Designed &amp; Developed by <strong>Rishav Raj</strong> | Python Developer
+    </p>
+
+    <p>© 2026 AI JobMatch Pro. All rights reserved.</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // RESUME SKILLS FROM FLASK
+
+    const resumeSkills = {{ resume_skills | tojson }};
+
+    const userSkills = (Array.isArray(resumeSkills) ? resumeSkills : [])
+        .map(skill => String(skill).trim().toLowerCase())
+        .filter(Boolean);
+
+    // 20 DEMO JOB LISTINGS
+
+    const jobs = [
+
+        {
+            title: "Python Backend Developer",
+            company: "TechNova Solutions",
+            description: "Build scalable backend applications using Python and Flask.",
+            skills: ["Python", "Flask", "SQL", "REST API"],
+            salary: "₹3–5 LPA (Demo)",
+            mode: "remote office",
+            experience: "Fresher",
+            location: "India"
+        },
+
+        {
+            title: "Flask Developer",
+            company: "CodeWave Technologies",
+            description: "Develop web applications and backend services using Flask.",
+            skills: ["Python", "Flask", "MySQL", "Git"],
+            salary: "₹3–4.5 LPA (Demo)",
+            mode: "remote hybrid",
+            experience: "0–1 Year",
+            location: "India"
+        },
+
+        {
+            title: "Django Developer",
+            company: "WebCraft Systems",
+            description: "Create secure web applications using Django framework.",
+            skills: ["Python", "Django", "SQL", "HTML"],
+            salary: "₹3–5 LPA (Demo)",
+            mode: "office hybrid",
+            experience: "Fresher",
+            location: "Delhi"
+        },
+
+        {
+            title: "Python Developer Intern",
+            company: "InnovateX Labs",
+            description: "Work on Python development projects and automation tasks.",
+            skills: ["Python", "OOP", "Git", "SQL"],
+            salary: "₹10K–15K/month (Demo)",
+            mode: "remote",
+            experience: "Internship",
+            location: "India"
+        },
+
+        {
+            title: "Junior Software Engineer",
+            company: "DigitalCore Pvt Ltd",
+            description: "Develop and maintain software applications.",
+            skills: ["Python", "SQL", "DSA", "Git"],
+            salary: "₹3–4 LPA (Demo)",
+            mode: "office",
+            experience: "Fresher",
+            location: "Patna"
+        },
+
+        {
+            title: "Full Stack Developer",
+            company: "PixelStack Technologies",
+            description: "Build frontend and backend web applications.",
+            skills: ["Python", "Flask", "JavaScript", "HTML", "CSS"],
+            salary: "₹4–6 LPA (Demo)",
+            mode: "hybrid remote",
+            experience: "0–1 Year",
+            location: "India"
+        },
+
+        {
+            title: "Data Analyst",
+            company: "DataVision Analytics",
+            description: "Analyze datasets and generate business insights.",
+            skills: ["Python", "SQL", "Pandas", "Excel"],
+            salary: "₹3–5 LPA (Demo)",
+            mode: "office",
+            experience: "Fresher",
+            location: "Bangalore"
+        },
+
+        {
+            title: "Machine Learning Intern",
+            company: "AI Future Labs",
+            description: "Work on machine learning models and data projects.",
+            skills: ["Python", "ML", "NumPy", "Pandas"],
+            salary: "₹12K–18K/month (Demo)",
+            mode: "remote hybrid",
+            experience: "Internship",
+            location: "India"
+        },
+
+        {
+            title: "REST API Developer",
+            company: "APIWorks Solutions",
+            description: "Create and maintain RESTful APIs.",
+            skills: ["Python", "Flask", "REST API", "JSON"],
+            salary: "₹3–5 LPA (Demo)",
+            mode: "remote",
+            experience: "0–1 Year",
+            location: "India"
+        },
+
+        {
+            title: "Software Developer Trainee",
+            company: "NextGen Software",
+            description: "Learn software development through practical projects.",
+            skills: ["Python", "Java", "SQL", "Git"],
+            salary: "₹2.5–4 LPA (Demo)",
+            mode: "office hybrid",
+            experience: "Fresher",
+            location: "India"
+        },
+
+        {
+            title: "Python Automation Developer",
+            company: "AutomateTech",
+            description: "Build scripts and automate repetitive business tasks.",
+            skills: ["Python", "Selenium", "APIs", "Git"],
+            salary: "₹3–5 LPA (Demo)",
+            mode: "remote",
+            experience: "0–1 Year",
+            location: "India"
+        },
+
+        {
+            title: "Junior Django Developer",
+            company: "CloudBridge Tech",
+            description: "Develop database-driven web applications.",
+            skills: ["Python", "Django", "PostgreSQL", "HTML"],
+            salary: "₹3–4.5 LPA (Demo)",
+            mode: "hybrid",
+            experience: "Fresher",
+            location: "Pune"
+        },
+
+        {
+            title: "MySQL Database Developer",
+            company: "DataCore Systems",
+            description: "Design database structures and optimize SQL queries.",
+            skills: ["MySQL", "SQL", "Python", "Database"],
+            salary: "₹3–4 LPA (Demo)",
+            mode: "office",
+            experience: "Fresher",
+            location: "Hyderabad"
+        },
+
+        {
+            title: "Frontend Developer Intern",
+            company: "CreativeWeb Labs",
+            description: "Build responsive and modern user interfaces.",
+            skills: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+            salary: "₹8K–15K/month (Demo)",
+            mode: "remote hybrid",
+            experience: "Internship",
+            location: "India"
+        },
+
+        {
+            title: "Java Developer Trainee",
+            company: "EnterpriseCode",
+            description: "Develop backend applications using Java.",
+            skills: ["Java", "SQL", "OOP", "REST API"],
+            salary: "₹3–4 LPA (Demo)",
+            mode: "office",
+            experience: "Fresher",
+            location: "Chennai"
+        },
+
+        {
+            title: "Python Software Engineer",
+            company: "DevSphere Technologies",
+            description: "Build and maintain Python software solutions.",
+            skills: ["Python", "DSA", "SQL", "GitHub"],
+            salary: "₹4–5 LPA (Demo)",
+            mode: "remote",
+            experience: "0–1 Year",
+            location: "India"
+        },
+
+        {
+            title: "AI/ML Developer Trainee",
+            company: "SmartAI Technologies",
+            description: "Explore AI and machine learning applications.",
+            skills: ["Python", "Machine Learning", "NumPy"],
+            salary: "₹3–5 LPA (Demo)",
+            mode: "hybrid",
+            experience: "Fresher",
+            location: "India"
+        },
+
+        {
+            title: "Backend Developer Intern",
+            company: "ServerStack Labs",
+            description: "Assist in building backend systems and APIs.",
+            skills: ["Python", "Flask", "SQL", "REST API"],
+            salary: "₹10K–15K/month (Demo)",
+            mode: "office",
+            experience: "Internship",
+            location: "Delhi"
+        },
+
+        {
+            title: "Data Science Intern",
+            company: "InsightAI Labs",
+            description: "Analyze data and experiment with predictive models.",
+            skills: ["Python", "Pandas", "NumPy", "ML"],
+            salary: "₹12K–18K/month (Demo)",
+            mode: "remote hybrid",
+            experience: "Internship",
+            location: "India"
+        },
+
+        {
+            title: "Junior Flask Backend Engineer",
+            company: "BackendWorks",
+            description: "Develop backend services and integrate databases.",
+            skills: ["Python", "Flask", "MySQL", "REST API"],
+            salary: "₹3–5 LPA (Demo)",
+            mode: "remote",
+            experience: "Fresher",
+            location: "India"
+        }
+
+    ];
+
+    // ELEMENTS
+
+    const jobList = document.getElementById("jobList");
+    const searchInput = document.getElementById("jobSearch");
+    const workMode = document.getElementById("workMode");
+    const noResults = document.getElementById("noResults");
+    const resultsInfo = document.getElementById("resultsInfo");
+    const totalJobsLabel = document.getElementById("totalJobsLabel");
+
+    const topMatchElement = document.getElementById("topMatch");
+    const matchedCountElement = document.getElementById("matchedCount");
+    const missingCountElement = document.getElementById("missingCount");
+    const recommendedCountElement = document.getElementById("recommendedCount");
+
+    // CALCULATE MATCH SCORES
+
+    jobs.forEach(job => {
+
+        const matched = job.skills.filter(skill =>
+            userSkills.includes(skill.toLowerCase())
+        );
+
+        const missing = job.skills.filter(skill =>
+            !userSkills.includes(skill.toLowerCase())
+        );
+
+        job.matched = matched;
+        job.missing = missing;
+
+        job.score = job.skills.length
+            ? Math.round((matched.length / job.skills.length) * 100)
+            : 0;
+
+    });
+
+    // SORT JOBS BY MATCH SCORE
+
+    jobs.sort((a, b) => b.score - a.score);
+
+    // UPDATE DASHBOARD
+
+    function updateDashboard() {
+
+        const allMatched = new Set();
+        const allMissing = new Set();
+
+        jobs.forEach(job => {
+
+            job.matched.forEach(skill => allMatched.add(skill));
+            job.missing.forEach(skill => allMissing.add(skill));
+
+        });
+
+        const highestMatch = jobs.length ? jobs[0].score : 0;
+
+        const recommended = jobs.filter(job =>
+            job.score >= 60 && userSkills.length > 0
+        ).length;
+
+        topMatchElement.textContent =
+            userSkills.length ? highestMatch + "%" : "N/A";
+
+        matchedCountElement.textContent = allMatched.size;
+        missingCountElement.textContent = allMissing.size;
+
+        recommendedCountElement.textContent =
+            userSkills.length ? recommended : "N/A";
+
+    }
+
+    // CREATE JOB CARD
+
+    function createJobCard(job) {
+
+        const card = document.createElement("article");
+
+        card.className = "job-card";
+        card.dataset.mode = job.mode;
+        card.dataset.experience = job.experience;
+
+        const skillsText = job.skills.join(" | ");
+
+        const matchedText = job.matched.length
+            ? job.matched.join(", ")
+            : "None";
+
+        const missingText = job.missing.length
+            ? job.missing.join(", ")
+            : "None";
+
+        card.innerHTML = `
+
+            <div class="job-top">
+
+                <div>
+                    <h3>${job.title}</h3>
+
+                    <div class="company">
+                        ${job.company}
+                    </div>
+
+                    <p class="job-description">
+                        ${job.description}
+                    </p>
+                </div>
+
+                <div class="job-match-badge">
+
+                    <strong>
+                        ${userSkills.length ? job.score + "%" : "N/A"}
+                    </strong>
+
+                    <span>AI MATCH</span>
+
+                </div>
+
+            </div>
+
+            <div class="skills">
+                ${skillsText}
+            </div>
+
+            <div class="job-meta">
+
+                <span>${job.salary}</span>
+                <span>${job.mode.split(" ").map(x => x[0].toUpperCase() + x.slice(1)).join(" / ")}</span>
+                <span>${job.experience}</span>
+                <span>${job.location}</span>
+
+            </div>
+
+            <div class="job-match">
+
+                <div class="match-header">
+
+                    <span>Resume Match Analysis</span>
+
+                    <span>
+                        ${userSkills.length ? job.score + "%" : "Not Available"}
+                    </span>
+
+                </div>
+
+                <div class="match-bar">
+
+                    <div class="match-progress"
+                         style="width:${userSkills.length ? job.score : 0}%">
+                    </div>
+
+                </div>
+
+                ${
+                    userSkills.length
+                    ? `
+                        <div class="matched-skills">
+                            ✓ Matched Skills: ${matchedText}
+                        </div>
+
+                        <div class="missing-skills">
+                            + Missing Skills: ${missingText}
+                        </div>
+                    `
+                    : `
+                        <p class="job-description">
+                            Upload your resume to calculate your job matching score.
+                        </p>
+                    `
+                }
+
+            </div>
+
+            <button class="apply-btn" type="button">
+                Demo Apply →
+            </button>
+
+        `;
+
+        card.querySelector(".apply-btn").addEventListener("click", demoApply);
+
+        return card;
+
+    }
+
+    // RENDER JOBS
+
+    function renderJobs() {
+
+        jobList.innerHTML = "";
+
+        jobs.forEach(job => {
+            jobList.appendChild(createJobCard(job));
+        });
+
+        totalJobsLabel.textContent = jobs.length + " Demo Jobs Found";
+
+    }
+
+    // SEARCH AND FILTER
+
+    function filterJobs() {
+
+        const searchValue = searchInput.value.toLowerCase().trim();
+        const selectedMode = workMode.value.toLowerCase();
+
+        const selectedExperience =
+            document.querySelector('input[name="experience"]:checked')?.value || "all";
+
+        let visibleJobs = 0;
+
+        jobList.innerHTML = "";
+
+        jobs.forEach(job => {
+
+            const searchText = (
+                job.title + " " +
+                job.company + " " +
+                job.description + " " +
+                job.skills.join(" ") + " " +
+                job.location + " " +
+                job.salary
+            ).toLowerCase();
+
+            const matchesSearch = searchText.includes(searchValue);
+
+            const matchesMode =
+                selectedMode === "all" ||
+                job.mode.split(" ").includes(selectedMode);
+
+            const matchesExperience =
+                selectedExperience === "all" ||
+                job.experience.toLowerCase() === selectedExperience.toLowerCase();
+
+            if (matchesSearch && matchesMode && matchesExperience) {
+
+                jobList.appendChild(createJobCard(job));
+                visibleJobs++;
+
+            }
+
+        });
+
+        resultsInfo.textContent =
+            `Showing ${visibleJobs} of ${jobs.length} demo jobs`;
+
+        noResults.style.display =
+            visibleJobs === 0 ? "block" : "none";
+
+    }
+
+    // CLEAR FILTERS
+
+    window.clearFilters = function () {
+
+        searchInput.value = "";
+        workMode.value = "all";
+
+        document.querySelector(
+            'input[name="sidebarMode"][value="all"]'
+        ).checked = true;
+
+        document.querySelector(
+            'input[name="experience"][value="all"]'
+        ).checked = true;
+
+        filterJobs();
+
+    };
+
+    // DEMO APPLY
+
+    function demoApply() {
+
+        alert(
+            "This is a demo job listing. Real applications are not available yet."
+        );
+
+    }
+
+    window.demoApply = demoApply;
+
+    // SIDEBAR WORK MODE FILTER
+
+    document.querySelectorAll('input[name="sidebarMode"]').forEach(input => {
+
+        input.addEventListener("change", function () {
+
+            workMode.value = this.value;
+            filterJobs();
+
+        });
+
+    });
+
+    // EXPERIENCE FILTER
+
+    document.querySelectorAll('input[name="experience"]').forEach(input => {
+
+        input.addEventListener("change", filterJobs);
+
+    });
+
+    // SEARCH INPUT
+
+    searchInput.addEventListener("input", filterJobs);
+
+    // WORK MODE DROPDOWN
+
+    workMode.addEventListener("change", function () {
+
+        document.querySelector(
+            `input[name="sidebarMode"][value="${this.value}"]`
+        ).checked = true;
+
+        filterJobs();
+
+    });
+
+    // INITIALIZE
+
+    renderJobs();
+    updateDashboard();
+    filterJobs();
+
+    console.log("AI JOBMATCH PRO STARTED");
+    console.log("Total Demo Jobs:", jobs.length);
+    console.log("Resume Skills:", resumeSkills);
+
+});
+
+</script>
+
+</body>
+</html>

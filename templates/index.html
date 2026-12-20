@@ -1,0 +1,1400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI JobMatch Pro</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    
+    <style>
+
+/* =====================================================
+   1. GLOBAL STYLES
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FFFFFF;
+    color: #211936;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* =====================================================
+   2. NAVBAR
+===================================================== */
+
+.main-navbar {
+    width: 100%;
+    min-height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E9DFFF;
+    box-shadow: 0 3px 18px rgba(84, 38, 168, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #211936;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+}
+
+.logo strong {
+    color: #5426A8;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    position: relative;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.nav-links a:not(.nav-btn):hover {
+    color: #5426A8;
+}
+
+.nav-links a.active {
+    color: #5426A8;
+    font-weight: 700;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    left: 0;
+    bottom: -9px;
+    background: #5426A8;
+    border-radius: 5px;
+}
+
+.nav-links .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 21px;
+    color: #FFFFFF;
+    background: #5426A8;
+    border: 1px solid #5426A8;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.nav-links .nav-btn:hover {
+    color: #FFFFFF;
+    background: #7546CE;
+    border-color: #7546CE;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(84, 38, 168, 0.2);
+}
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    background: #F5F1FC;
+    color: #5426A8;
+    border: 1px solid #E9DFFF;
+    border-radius: 9px;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   3. HERO SECTION
+===================================================== */
+
+.hero {
+    width: 100%;
+    min-height: 590px;
+    padding: 90px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at top right, #EDE4FC, transparent 45%),
+        radial-gradient(circle at bottom left, #F5F1FC, transparent 40%),
+        linear-gradient(135deg, #FFFFFF, #F9F6FF);
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 21px;
+    margin-bottom: 28px;
+    border-radius: 30px;
+    background: #F5F1FC;
+    border: 1px solid #E4D8FA;
+    color: #5426A8;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.hero-badge i {
+    color: #7546CE;
+    font-size: 16px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.18;
+    color: #211936;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: #5426A8;
+}
+
+.hero p {
+    max-width: 720px;
+    margin: 0 auto 34px;
+    color: #64748B;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 17px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.primary-btn {
+    background: #5426A8;
+    color: #FFFFFF;
+    border: 1px solid #5426A8;
+    box-shadow: 0 5px 15px rgba(84, 38, 168, 0.15);
+}
+
+.primary-btn:hover {
+    background: #7546CE;
+    border-color: #7546CE;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(84, 38, 168, 0.23);
+}
+
+.secondary-btn {
+    background: #FFFFFF;
+    color: #5426A8;
+    border: 1px solid #D7C5F5;
+}
+
+.secondary-btn:hover {
+    background: #F5F1FC;
+    border-color: #5426A8;
+    transform: translateY(-4px);
+}
+
+
+/* =====================================================
+   4. COMMON SECTIONS
+===================================================== */
+
+.section {
+    padding: 85px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 50px;
+}
+
+.section-heading span {
+    display: inline-block;
+    color: #5426A8;
+    background: #F5F1FC;
+    padding: 8px 18px;
+    border: 1px solid #E9DFFF;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    color: #211936;
+    font-size: clamp(28px, 4vw, 39px);
+    line-height: 1.3;
+    margin-bottom: 16px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: #64748B;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   5. FEATURES SECTION
+===================================================== */
+
+.features-section {
+    background: #FFFFFF;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.feature-card {
+    min-width: 0;
+    background: #FFFFFF;
+    padding: 35px 27px;
+    border: 1px solid #E9DFFF;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 22px rgba(84, 38, 168, 0.05);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #BFA5EA;
+    box-shadow: 0 12px 30px rgba(84, 38, 168, 0.12);
+}
+
+.feature-card h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #5426A8;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 i {
+    color: #5426A8;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.feature-card p {
+    color: #64748B;
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: center;
+    margin: 0;
+}
+
+
+/* =====================================================
+   6. HOW IT WORKS SECTION
+===================================================== */
+
+.how-section {
+    background: #F9F6FF;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.step-card {
+    min-width: 0;
+    background: #FFFFFF;
+    padding: 35px 27px;
+    border-radius: 16px;
+    border: 1px solid #E9DFFF;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.step-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(84, 38, 168, 0.1);
+}
+
+.step-card h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #211936;
+    font-size: 20px;
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+.step-card h3 i {
+    color: #5426A8;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.step-card p {
+    color: #64748B;
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: center;
+}
+
+
+/* =====================================================
+   7. CALL TO ACTION
+===================================================== */
+
+.cta-section {
+    padding: 75px 7%;
+    background: #FFFFFF;
+}
+
+.cta-box {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 30px;
+    text-align: center;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #5426A8, #7546CE);
+    color: #FFFFFF;
+}
+
+.cta-box h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    margin-bottom: 15px;
+}
+
+.cta-box p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    color: #F0E9FF;
+    font-size: 16px;
+}
+
+.cta-box a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 25px;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #5426A8;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.cta-box a:hover {
+    background: #F5F1FC;
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   8. FOOTER SECTION
+===================================================== */
+
+.footer {
+    background: #F5F1FC;
+    border-top: 1px solid #E9DFFF;
+    padding: 65px 7% 0;
+    margin-top: 50px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.3fr;
+    gap: 55px;
+    padding-bottom: 45px;
+}
+
+/* ABOUT */
+
+.footer-about h2 {
+    color: #211936;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.footer-about h2 span {
+    color: #5426A8;
+}
+
+.footer-about p {
+    color: #64748B;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 430px;
+}
+
+/* QUICK LINKS */
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-links h3,
+.footer-social h3 {
+    color: #211936;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.footer-links a {
+    color: #64748B;
+    font-size: 15px;
+    margin-bottom: 13px;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #5426A8;
+    transform: translateX(5px);
+}
+
+/* SOCIAL LINKS */
+
+.footer-social {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.social-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.social-buttons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 125px;
+    padding: 12px 16px;
+    border-radius: 9px;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    box-shadow: 0 4px 12px rgba(33, 25, 54, 0.10);
+    transition: all 0.3s ease;
+}
+
+.social-buttons a > i:first-child {
+    font-size: 19px;
+}
+
+.social-buttons .external-icon {
+    font-size: 11px;
+    opacity: 0.75;
+}
+
+/* GITHUB */
+
+.github-link {
+    background: #24292F;
+    border-color: #24292F;
+}
+
+.github-link:hover {
+    background: #000000;
+    border-color: #000000;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.20);
+}
+
+/* LINKEDIN */
+
+.linkedin-link {
+    background: #0A66C2;
+    border-color: #0A66C2;
+}
+
+.linkedin-link:hover {
+    background: #004182;
+    border-color: #004182;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(10, 102, 194, 0.22);
+}
+
+.social-buttons a:active {
+    transform: translateY(-1px);
+}
+
+/* COPYRIGHT */
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: auto;
+    border-top: 1px solid #E1D5F5;
+    padding: 22px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.footer-bottom strong {
+    color: #5426A8;
+    font-weight: 700;
+}
+
+.footer-bottom span {
+    color: #64748B;
+}
+
+.copyright-separator {
+    margin: 0 5px;
+}
+
+
+/* =====================================================
+   9. TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    /* NAVBAR */
+
+    .main-navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    /* HERO */
+
+    .hero {
+        min-height: 530px;
+        padding: 75px 6%;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    /* SECTIONS */
+
+    .section {
+        padding: 70px 6%;
+    }
+
+    /* GRIDS */
+
+    .features-grid,
+    .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* FOOTER */
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* =====================================================
+   10. MOBILE NAVBAR
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .main-navbar {
+        min-height: 72px;
+        padding: 0 20px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 22px 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+        background: #FFFFFF;
+        border-bottom: 1px solid #E9DFFF;
+        box-shadow: 0 12px 20px rgba(84, 38, 168, 0.08);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 15px;
+    }
+
+    .nav-links a.active::after {
+        display: none;
+    }
+
+    .nav-links .nav-btn {
+        justify-content: center;
+    }
+
+}
+
+
+/* =====================================================
+   11. MOBILE CONTENT
+===================================================== */
+
+@media (max-width: 600px) {
+
+    /* HERO */
+
+    .hero {
+        min-height: auto;
+        padding: 75px 20px;
+    }
+
+    .hero-badge {
+        font-size: 11px;
+        padding: 9px 15px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+        letter-spacing: -0.5px;
+    }
+
+    .hero p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+        padding: 14px 20px;
+    }
+
+    /* COMMON SECTIONS */
+
+    .section {
+        padding: 60px 20px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .section-heading p {
+        font-size: 14px;
+    }
+
+    /* FEATURES AND STEPS */
+
+    .features-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card,
+    .step-card {
+        padding: 28px 20px;
+    }
+
+    .feature-card h3 {
+        font-size: 19px;
+        gap: 10px;
+    }
+
+    .feature-card h3 i,
+    .step-card h3 i {
+        font-size: 21px;
+    }
+
+    /* CTA */
+
+    .cta-section {
+        padding: 55px 20px;
+    }
+
+    .cta-box {
+        padding: 40px 20px;
+    }
+
+    .cta-box p {
+        font-size: 15px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+        padding: 45px 6% 0;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-bottom: 35px;
+    }
+
+    .footer-about {
+        grid-column: auto;
+    }
+
+    .footer-about h2 {
+        font-size: 24px;
+    }
+
+    .footer-social {
+        width: 100%;
+    }
+
+    .social-buttons {
+        gap: 10px;
+    }
+
+    .social-buttons a {
+        min-width: 115px;
+        padding: 11px 13px;
+    }
+
+    .footer-bottom {
+        padding: 20px 5px;
+    }
+
+    .footer-bottom p {
+        font-size: 12px;
+        line-height: 2;
+    }
+
+}
+
+
+/* =====================================================
+   12. SMALL MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .hero {
+        padding: 60px 16px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .hero-badge {
+        font-size: 10px;
+        letter-spacing: 0.4px;
+    }
+
+    .main-navbar {
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .footer {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .social-buttons a {
+        min-width: 0;
+        padding: 11px 12px;
+    }
+
+}
+
+    </style>
+</head>
+
+<body>
+
+  
+<!-- NAVBAR -->
+<nav class="main-navbar">
+
+    <!-- LOGO -->
+    <a href="/" class="logo">
+
+        <span>AI JobMatch <strong>Pro</strong></span>
+    </a>
+
+    <!-- NAVIGATION LINKS -->
+    <div class="nav-links" id="navLinks">
+
+        <a href="/" class="active">
+            Home
+        </a>
+
+        <a href="#features">
+            Features
+        </a>
+
+        <a href="#how-it-works">
+            How It Works
+        </a>
+
+        <a href="/jobs" class="nav-btn">
+            Find Jobs
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <!-- MOBILE MENU -->
+    <button class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navLinks">
+
+    <i class="fa-solid fa-bars"></i>
+
+</button>
+
+</nav>
+
+
+    
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <!-- HERO BADGE -->
+        <div class="hero-badge">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>AI-POWERED CAREER PLATFORM</span>
+        </div>
+
+        <!-- HERO HEADING -->
+        <h1>
+            Build Your Future.
+            <br>
+            <span>Find Your Dream Career.</span>
+        </h1>
+
+        <!-- HERO DESCRIPTION -->
+        <p>
+            Unlock new career opportunities with intelligent resume analysis,
+            AI-powered job matching, and personalized skill recommendations.
+            Discover the right opportunities, identify your strengths, and take
+            confident steps toward your professional goals.
+        </p>
+
+        <!-- HERO BUTTONS -->
+        <div class="hero-buttons">
+
+            <a href="/upload-resume" class="primary-btn">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                Analyze My Resume
+            </a>
+
+            <a href="/jobs" class="secondary-btn">
+                Explore Jobs
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+        </div>
+        
+
+</section>
+
+
+
+<!-- FEATURES SECTION -->
+<section class="section features-section" id="features">
+
+    <div class="section-heading">
+
+        <span>OUR FEATURES</span>
+
+        <h2>Everything You Need to Build Your Career</h2>
+
+        <p>
+            AI JobMatch Pro offers intelligent career solutions to help you
+            analyze your resume, discover relevant job opportunities, and
+            identify the skills needed to achieve your professional goals.
+            Make smarter career decisions with AI-powered assistance.
+        </p>
+
+    </div>
+
+    <div class="features-grid">
+
+        <!-- FEATURE 1 -->
+        <div class="feature-card">
+
+            <h3>
+                <i class="fa-solid fa-file-lines"></i>
+                Resume Analysis
+            </h3>
+
+            <p>
+                Upload your PDF resume and let our AI-powered system analyze
+                your professional profile. Automatically identify your technical
+                skills, programming languages, education, and relevant information.
+                Understand your strengths and discover areas where your resume
+                and professional profile can improve.
+            </p>
+
+        </div>
+
+        <!-- FEATURE 2 -->
+        <div class="feature-card">
+
+            <h3>
+                <i class="fa-solid fa-bullseye"></i>
+                Smart Job Matching
+            </h3>
+
+            <p>
+                Explore job opportunities that align with the skills detected
+                in your resume. Compare your profile with different job requirements,
+                view matching skills, and identify missing qualifications.
+                Discover suitable career roles and make better-informed decisions
+                about your next professional opportunity.
+            </p>
+
+        </div>
+
+        <!-- FEATURE 3 -->
+        <div class="feature-card">
+
+            <h3>
+                <i class="fa-solid fa-graduation-cap"></i>
+                Skill Improvement
+            </h3>
+
+            <p>
+                Identify important technical skills you need to develop
+                for your desired career role. Follow a personalized learning
+                roadmap, focus on missing skills, and build your technical
+                knowledge step by step. Prepare yourself for future career
+                opportunities.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- HOW IT WORKS -->
+   
+<section class="section how-section" id="how-it-works">
+
+    <div class="section-heading">
+
+        <span>HOW IT WORKS</span>
+
+        <h2>Start Your Career Journey in 3 Simple Steps</h2>
+
+        <p>
+            Getting started is simple. Upload your resume, analyze your technical
+            skills, and discover suitable career opportunities with AI-powered
+            assistance designed to support your professional growth.
+        </p>
+
+    </div>
+
+    <div class="steps-grid">
+
+        <!-- STEP 1 -->
+        <div class="step-card">
+
+            <h3>
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                Upload Resume
+            </h3>
+
+            <p>
+                Upload your PDF resume to our platform and let the system
+                extract important information from your profile. Your education,
+                technical skills, programming languages, and other relevant
+                details will be identified to prepare your resume for AI analysis.
+            </p>
+
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-card">
+
+            <h3>
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                Analyze Your Skills
+            </h3>
+
+            <p>
+                Our system analyzes your resume to identify your technical
+                knowledge and existing skills. Understand your strengths,
+                explore your skill profile, and compare your abilities with
+                the requirements of different job roles and opportunities.
+            </p>
+
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-card">
+
+            <h3>
+                <i class="fa-solid fa-graduation-cap"></i>
+                Improve Your Career Match
+            </h3>
+
+            <p>
+                Discover suitable job opportunities based on your skills and
+                identify the important skills you may be missing. Follow your
+                personalized learning roadmap, improve your technical knowledge,
+                and take meaningful steps toward achieving your career goals.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-section">
+
+        <div class="cta-box">
+
+            <h2>Ready to Find Your Next Opportunity?</h2>
+
+            <p>
+                Take the first step toward your career goals. Analyze your resume,
+                discover matching opportunities, and build the skills employers need.
+            </p>
+
+            <a href="/upload-resume">
+                Get Started Now
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    
+<!-- FOOTER SECTION -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- ABOUT -->
+        <div class="footer-about">
+
+            <h2>
+                AI JobMatch <span>Pro</span>
+            </h2>
+
+            <p>
+                AI JobMatch Pro is an intelligent career platform designed
+                to simplify your job search journey. Analyze your resume,
+                discover relevant opportunities, identify skill gaps, and
+                build the skills needed to achieve your career goals.
+            </p>
+
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="/jobs">Find Jobs</a>
+
+        </div>
+
+        <!-- SOCIAL LINKS -->
+        <div class="footer-social">
+
+            <h3>Connect With Me</h3>
+
+            <div class="social-buttons">
+
+                <!-- GITHUB -->
+                <a href="https://github.com/RishavRaj768"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="github-link">
+
+                    <i class="fa-brands fa-github"></i>
+                    <span>GitHub</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square external-icon"></i>
+
+                </a>
+
+                <!-- LINKEDIN -->
+                <a href="https://www.linkedin.com/in/rishav-raj2003/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="linkedin-link">
+
+                    <i class="fa-brands fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square external-icon"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="footer-bottom">
+
+        <p>
+            Designed & Developed by
+            <strong>Rishav Raj</strong>
+            <span>| Python Developer</span>
+            <span class="copyright-separator">|</span>
+            &copy; 2026 AI JobMatch Pro. All rights reserved.
+                </p>
+
+    </div>
+
+</footer>
+
+<script>
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+const menuIcon = menuToggle.querySelector("i");
+
+const navItems = document.querySelectorAll(".nav-links a");
+
+// MOBILE MENU
+menuToggle.addEventListener("click", function () {
+
+    const isOpen = navLinks.classList.toggle("show");
+
+    menuIcon.classList.toggle("fa-bars", !isOpen);
+    menuIcon.classList.toggle("fa-xmark", isOpen);
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+});
+
+// CLOSE MOBILE MENU
+navItems.forEach(function (link) {
+
+    link.addEventListener("click", function () {
+
+        navLinks.classList.remove("show");
+
+        menuIcon.classList.replace("fa-xmark", "fa-bars");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+// ACTIVE LINK FUNCTION
+function setActive(section) {
+
+    navItems.forEach(function (link) {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === section) {
+            link.classList.add("active");
+        }
+
+    });
+
+}
+
+// CURRENT PAGE
+function updateActiveLink() {
+
+    const path = window.location.pathname;
+
+    if (path === "/jobs") {
+        setActive("/jobs");
+        return;
+    }
+
+    if (path === "/") {
+
+        let activeSection = "/";
+
+        const features = document.getElementById("features");
+        const howItWorks = document.getElementById("how-it-works");
+
+        if (howItWorks && howItWorks.getBoundingClientRect().top <= 180) {
+            activeSection = "#how-it-works";
+        } 
+        else if (features && features.getBoundingClientRect().top <= 180) {
+            activeSection = "#features";
+        }
+
+        setActive(activeSection);
+    }
+
+}
+
+// SCROLL DETECTION
+window.addEventListener("scroll", updateActiveLink, { passive: true });
+
+// PAGE LOAD
+window.addEventListener("load", updateActiveLink);
+
+// HASH CHANGE
+window.addEventListener("hashchange", updateActiveLink);
+
+</script>
+
+
+
+
+</body>
+</html>
