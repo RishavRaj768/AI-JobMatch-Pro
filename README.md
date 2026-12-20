@@ -1,10 +1,10 @@
-# AI JobMatch Pro 🚀
+# AI JobMatch Pro 
 
 ### AI-Powered Career & Job Matching Platform
 
 AI JobMatch Pro is a web-based career platform built with Python and Flask. It helps users analyze their resumes, identify relevant skills, explore job opportunities, and discover areas for career improvement.
 
-## ✨ Features
+##  Features
 
 - **Resume Analysis:** Upload a PDF resume and extract its text and skills.
 - **Skill Detection:** Identify technical skills from uploaded resumes.
@@ -14,7 +14,7 @@ AI JobMatch Pro is a web-based career platform built with Python and Flask. It h
 - **Dashboard:** Access career-related tools and information in one place.
 - **Job Exploration:** Browse job roles and explore relevant opportunities.
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 - Python
 - Flask
@@ -29,7 +29,7 @@ AI JobMatch Pro is a web-based career platform built with Python and Flask. It h
 - Git & GitHub
 
 
-## ⚙️ Installation & Setup
+##  Installation & Setup
 
 ### 1. Clone the Repository
 
@@ -61,19 +61,18 @@ Open your browser and visit:
 
 http://127.0.0.1:5000/
 
-## 🎯 Project Goal
+##  Project Goal
 
 The goal of AI JobMatch Pro is to make the job search and career improvement process easier by helping users understand their skills, analyze their resumes, and explore suitable career opportunities.
 
-## 👨‍💻 Developer
+##  Developer
 
 **Rishav Raj**
 
 - GitHub: [RishavRaj768](https://github.com/RishavRaj768)
 - LinkedIn: [Rishav Raj](https://www.linkedin.com/in/rishav-raj2003/)
 
----
 
-⭐ If you find this project useful, consider giving it a star!
+ If you find this project useful, consider giving it a star!
 
-**Built with ❤️ using Python & Flask.**
+Built with ❤️ using Python & Flask.
